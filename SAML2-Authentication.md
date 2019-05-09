@@ -4,6 +4,8 @@ Specify 7 can be configured to authenticate as a Service Provider (SP)
 with an Identity Provider (IdP) using
 [SAML2](https://en.wikipedia.org/wiki/SAML_2.0).
 
+*Note: This functionality is currently in development.*
+
 ## SP Metadata
 
 SAML2 metadata describing the Specify 7 installation must be
