@@ -9,9 +9,7 @@ database using Specify 6.
 To protect the MySQL connection between the server and the Specify 6
 client, the connection will be tunnelled through an SSH connection.
 
-The first step is to request an SSH user from
-[Specify support](specify@ku.edu). We will need an SSH public key from
-each machine that will be connecting to the server.
+The first step will be to generate an SSH public key from each machine that will be connecting to the server by following the instructions below.
 
 ### SSH public key
 
@@ -25,7 +23,7 @@ exist, it can be created with the `ssh-keygen` command.
 
 #### Windows
 On Windows, download `putty.exe` and `puttygen.exe` from the PuTTY [download site](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html).
-Put these files into a place you can remember, such as `C:\Users\username\My Documents\SpecifySSHTunnel`. Run the `puttygen.exe` file and click *generate*. Follow the on-screen instructions until you have generated a public and private key. Once the keys are generated, click *Save public key*. This is the file that will be sent to Specify support. Then, click *Save private key*.
+Put these files into a place you can remember, such as `C:\Users\username\My Documents\SpecifySSHTunnel`. Run the `puttygen.exe` file and click *generate*. Follow the on-screen instructions until you have generated a public and private key. Once the keys are generated, click *Save public key*. This is the file that you will need to send to Specify support. Paste that key into an email to support@specifysoftware.org titles Key for SSH Portal.
 
 ### Opening the tunnel
 
