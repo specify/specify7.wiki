@@ -31,6 +31,7 @@ A survey of the Specify development landscape
 ** Sp6 parity
    + Schema config tool(s)
    + Batch reidentify
+   + UI Localization
    + Definitive list tracked in a [[https://github.com/specify/specify7/issues/356][Zenhub epic]]
 ** Bug fixing
    + Issues tracked in [[https://github.com/specify/specify7/issues][Github]]
