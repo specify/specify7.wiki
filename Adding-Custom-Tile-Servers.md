@@ -1,9 +1,9 @@
 Starting with Specify 7.6.0, users have an option to overwrite the default list of tile servers offered though [Leaflet map](https://leafletjs.com/). This also allows to add paid tile servers that require API keys.
 
 By default, the list of servers is fetched from here:
-https://files.specifysoftware.org/specify7/7.6.0/leaflet-layers.json
+https://files.specifysoftware.org/specify7/7.6.0/leaflet-layers.json.
 
-It can be overwritten by defining an app resource named `leaflet-layers`. Remember that app resources can be scoped by user and collection.
+It can be overwritten by defining an app resource named `leaflet-layers`. The app resource should be defined under some collection (not a global resource).
 
 Example `leaflet-layers` app resource:
 ```yaml
