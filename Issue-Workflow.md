@@ -30,6 +30,8 @@ The draft pull request is converted into a regular pull request.
 
 Pull requests must be assigned to at least one member from the Dev Testing and UX Testing team, if applicable (it depends on the nature of the code changes).
 
+An always up-to-date list of pull requests that are assigned to you for approval is here: https://github.com/specify/specify7/pulls?q=is%3Apr+is%3Aopen+team-review-requested%3Aspecify%2Fux-testing+-is%3Adraft
+
 Dev Testing team is responsible for code review, while UX Testing verifies the behavior of the feature.
 
 ## Deploying
