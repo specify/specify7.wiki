@@ -52,7 +52,7 @@ Newly assigned issues automatically appear in the `Unsorted` column of the proje
 
 **[Developers and/or UX Team]** Pull requests must be assigned to at least one member from the Dev Testing and UX Testing team, if applicable (it depends on the nature of the code changes).
 
-Links to always up-to-date lists of pull requests that are assigned for approval by [Dev Testing](https://github.com/specify/specify7/pulls?q=is%3Apr+is%3Aopen+team-review-requested%3Aspecify%2Fdev-testing+-is%3Adraft) and [UX Testing](https://github.com/specify/specify7/pulls?q=is%3Apr+is%3Aopen+team-review-requested%3Aspecify%2Fux-testing+-is%3Adraft) teams.
+Links to always up-to-date lists of pull requests that are assigned for approval by [Dev Testing](https://github.com/specify/specify7/pulls?q=is%3Apr+is%3Aopen+-is%3Adraft+-review%3Aapproved+linked%3Aissue+team-review-requested%3Aspecify%2Fdev-testing) and [UX Testing](https://github.com/specify/specify7/pulls?q=is%3Apr+is%3Aopen+-is%3Adraft+-review%3Aapproved+linked%3Aissue+team-review-requested%3Aspecify%2Fux-testing) teams.
 
 Dev Testing team is responsible for code review, while UX Testing verifies the behavior of the feature.
 
