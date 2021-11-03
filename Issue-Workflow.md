@@ -10,15 +10,15 @@ Square brackets before a sentence indicate whose responsibility it is (UX Team, 
 
 - UX Team - User Experience Team; responsible for making sure the implementation complies with the requirements and that it is intuitive.
 - Developers/Dev Testing - Developers involved in the project. Generally, if a pull request is assigned to a Dev Testing team, it should be revied by somebody other than the person opening the pull request.
-Leadership - people in charge of setting priorities and evaluating ideas.
+- Leadership - people in charge of setting priorities and evaluating ideas. Everyone is considered a leadership team member during the priorities meeting.
 
 Notice, the teams may overlay and one person can be a member of multiple teams. Teams are primarily meant to set expectations about responsibilities.
 
 ### Branches
 
 - Feature - can be named like `issue-###` where ### is the issue ID in case of small features and bug fixed, or more descriptive, like `query-list-refactor`, for bigger branches. Ideally, feature branches should be short-lived and get merged through pull requests within 2 weeks from getting open.
-- `next` - the bleeding edge; contains all features and bug fixes that passed testing. All feature branches are merged into this branch.
-- `stable` - the most stable branch. Feature branches that contain bug fixes should also be merged into `stable`. `next` is merged into `stable` once a month after undergoing general testing
+- `production` - the bleeding edge; contains all features and bug fixes that passed testing. All feature branches are merged into this branch.
+- Tag - once a month, `production` branch undergoes general testing, at which point it is tagged and a new version number is assigned.
 
 ## Issue Creation
 
@@ -52,16 +52,18 @@ Newly assigned issues automatically appear in the `Unsorted` column of the proje
 
 **[Developers and/or UX Team]** Pull requests must be assigned to at least one member from the Dev Testing and UX Testing team, if applicable (it depends on the nature of the code changes).
 
-Links to always up-to-date lists of pull requests that are assigned for approval by [Dev Testing](https://github.com/specify/specify7/pulls?q=is%3Apr+is%3Aopen+-is%3Adraft+-review%3Aapproved+linked%3Aissue+team-review-requested%3Aspecify%2Fdev-testing) and [UX Testing](https://github.com/specify/specify7/pulls?q=is%3Apr+is%3Aopen+-is%3Adraft+-review%3Aapproved+linked%3Aissue+team-review-requested%3Aspecify%2Fux-testing) teams.
-
 Dev Testing team is responsible for code review, while UX Testing verifies the behavior of the feature.
+
+Dev Testing team is supposed to review pull requests assigned to them after automated tests have passed.
+
+[List of pull requests assigned for approval by Dev Testing team](https://github.com/specify/specify7/pulls?q=is%3Apr+is%3Aopen+-is%3Adraft+-review%3Aapproved+linked%3Aissue+team-review-requested%3Aspecify%2Fdev-testing).
+
+Once Dev Testing team approves changes, or if a pull request does not require a review from the Dev Testing team, the pull request is automatically deployed to the [test server](https://github.com/specify/specify7-test-panel/tree/next.js). UX Testing team members should open the test server once a day to verify outstanding pull requests.
 
 ## Deploying
 
-After the Dev Testing team and the UX Testing team approved the issue and automated tests are completed successfully, the issue is automatically merged into the `next` branch. If a pull request is related to a bug fix, it should also be merged into `stable`.
+After the Dev Testing team and the UX Testing team approved the issue and automated tests are completed successfully, the issue is automatically merged into the `production` branch.
 
-The aim of the `next` branch is to strike a balance between the newest features/bug fixes and stability.
+The `production` branch always has the most recent bug fixes and issues improvements.
 
-`next` branch should undergo general testing once a month, at which point it gets merged into `stable`.
-
-`stable` branch focuses on stability and bug fixes, rather than new features. New features are merged into it from `next` once a month. Bug fixes are merged into it as soon as they are made.
+Once a month, `production` branch undergoes general testing, at which point it is tagged and a new version number is assigned.
