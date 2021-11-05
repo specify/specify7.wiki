@@ -16,8 +16,8 @@ Notice, the teams may overlay and one person can be a member of multiple teams. 
 
 ### Branches
 
-- Feature - can be named like `issue-###` where ### is the issue ID in case of small features and bug fixed, or more descriptive, like `query-list-refactor`, for bigger branches. Ideally, feature branches should be short-lived and get merged through pull requests within 2 weeks from getting open.
-- `production` - the bleeding edge; contains all features and bug fixes that passed testing. All feature branches are merged into this branch.
+- Feature - can be named like `issue-###` where ### is the issue ID in case of small features and bug fixed, or more descriptive, like `query-list-refactor`, for bigger branches. Ideally, feature branches should be short-lived and get rebased onto `production` branch through pull requests within 2 weeks from getting open.
+- `production` - the bleeding edge; contains all features and bug fixes that passed testing. All feature branches are rebased into this branch.
 - Tag - once a month, `production` branch undergoes general testing, at which point it is tagged and a new version number is assigned.
 
 ## Issue Creation
@@ -62,7 +62,7 @@ Once Dev Testing team approves changes, or if a pull request does not require a 
 
 ## Deploying
 
-After the Dev Testing team and the UX Testing team approved the issue and automated tests are completed successfully, the issue is automatically merged into the `production` branch.
+After the Dev Testing team and the UX Testing team approved the issue and automated tests are completed successfully, the issue is automatically rebased onto the `production` branch.
 
 The `production` branch always has the most recent bug fixes and issues improvements.
 
