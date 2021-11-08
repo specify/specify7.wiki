@@ -24,17 +24,21 @@ Notice, the teams may overlay and one person can be a member of multiple teams. 
 
 **[UX Team]** [New issues](https://github.com/specify/specify7/issues/new) should be entered into the tracker and assigned a `type:` label (`type:bug` and `type:enhance` are the most common).
 
-**[Developers]** Additionally, every issue must be assigned to one or multiple Projects.
+If an issue needs to be ignored and hidden from the list during the priorities meeting, remove the `pri:unknown` label
+
+(optional) **[UX Team or Developers]** Additionally, issues can be assigned to one or multiple projects either as soon as they are created, or during the priorities meetings.
 
 Newly assigned issues automatically appear in the `Unsorted` column of the project board.
 
 ## Priority
 
-**[Leadership or UX Team or Developers]** Once a bug is reproduced or the enhancement is reviewed and approved as a priority, it is moved from the `Unsorted` into `To Do` column in each project it belongs to.
+**[Leadership]** Every Monday there should be a brief priorities meeting to identify the issues that should be fixed, and which of those must be fixed the same week.
+Go over all the issues that have a `pri:unknown` label:
+[https://github.com/specify/specify7/issues?q=is%3Aissue+is%3Aopen+label%3Apri%3Aunknown](https://github.com/specify/specify7/issues?q=is%3Aissue+is%3Aopen+label%3Apri%3Aunknown)
 
-**[Leadership]** Every Monday there should be a brief priorities meeting to identify the issues that should be fixed, and which of those must be fixed the same week. These issues should be moved into the `To Do` column, with issues for that week being assigned to respective people or teams.
+**[Leadership]** These issues should be assigned to projects, if they are not assigned yet, and moved into the `To Do` column in each project. Additionally, `pri:unknown` label should be removed and some other priority level must be set (`pri:low`, `pri:normal`, `pri:high`)
 
-**[Developers]** Developers must aim to finish assigned issues by the end of the week. If small issues come up during the week, they can be fixed without consulting the Leadership team.
+**[Developers]** Developers must go over all `pri:high` issues as soon as they come up. After that, `pri:normal` and `pri:low` issues should be tackled. If small issues come up during the week, they can be fixed without consulting the Leadership team.
 
 ## Fixing
 
