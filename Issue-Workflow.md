@@ -14,11 +14,19 @@ Square brackets before a sentence indicate whose responsibility it is (UX Team, 
 
 Notice, the teams may overlay and one person can be a member of multiple teams. Teams are primarily meant to set expectations about responsibilities.
 
-### Branches
+### Git Branches and Tags
+
+Git Branches and Tags point to the point in the history of the source code.
 
 - Feature - can be named like `issue-###` where ### is the issue ID in case of small features and bug fixed, or more descriptive, like `query-list-refactor`, for bigger branches. Ideally, feature branches should be short-lived and get rebased onto `production` branch through pull requests within 2 weeks from getting open.
 - `production` - the bleeding edge; contains all features and bug fixes that passed testing. All feature branches are rebased into this branch.
 - Tag - once a month, `production` branch undergoes general testing, at which point it is tagged and a new version number is assigned.
+
+### DockerHub Tags
+
+DockerHub tags point to the built image of a certain Specify 7 version.
+
+Each Git branch and Git tag gets a tag in DockerHub with the same name. The only exception is `production`, which is called `edge`.
 
 ## Issue Creation
 
@@ -71,3 +79,5 @@ After the Dev Testing team and the UX Testing team approved the issue and automa
 The `production` branch always has the most recent bug fixes and issues improvements.
 
 Once a month, `production` branch undergoes general testing, at which point it is tagged and a new version number is assigned.
+
+Users should always update to the latest tagged version. If there is a bug on the tagged version and, after being reported, it gets fixed on the `production` branch, the user should update to the `edge` DockerHub tag
