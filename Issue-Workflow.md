@@ -30,7 +30,9 @@ Each Git branch and Git tag gets a tag in DockerHub with the same name. The only
 
 ## Issue Creation
 
-**[UX Team]** [New issues](https://github.com/specify/specify7/issues/new) should be entered into the tracker and assigned a `type:` label (`type:bug` and `type:enhance` are the most common).
+**[UX Team]** [New issues](https://github.com/specify/specify7/issues/new/choose) should follow the "Bug Report" or "Feature Request" template. All applicable fields in the template should be filled out. In case of bugs, the issue description should include information on how to test the fix and what is the expected behaviour.
+
+It is recommended that issues are created using
 
 If an issue needs to be ignored and hidden from the list during the priorities meeting, remove the `pri:unknown` label
 
@@ -67,6 +69,10 @@ Go over all the issues that have a `pri:unknown` label:
 Dev Testing team is responsible for code review, while UX Testing verifies the behavior of the feature.
 
 Dev Testing team is supposed to review pull requests assigned to them after automated tests have passed.
+
+After testing the change, the pull request should either be approved or rejected. If it is approved, it may be appropriate to add a brief description of how it was tested. If it is rejected, steps taken to reproduce the issue would be helpful.
+
+If a pull request is rejected, go back to the "Fixing" stage. Later, when testing, UX Testing team may want to look at the comment attached to the previous review.
 
 [List of pull requests assigned for approval by Dev Testing team](https://github.com/specify/specify7/pulls?q=is%3Apr+is%3Aopen+-is%3Adraft+-review%3Aapproved+linked%3Aissue+team-review-requested%3Aspecify%2Fdev-testing).
 
