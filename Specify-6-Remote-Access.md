@@ -34,6 +34,10 @@ we received public keys.
 
 #### Linux and Mac
 
+**NOTE: The following information is for databases hosted in the US.**
+**For EU databases replace `10.132.219.186` with `10.133.58.98`. For Canadian**
+**database use `10.118.0.3`**
+
 On Linux and Mac, the tunnel is opened with the following command:
 
 ```
@@ -57,7 +61,7 @@ lost the connection may hang.
 Right click on `putty.exe` and select *Create shortcut*. Right click on the shortcut file and choose *Properties*. Add this to the end of the **Target** field:
 
 ```
--ssh -i yourprivatekeyfile.ppk [SSH user]@[your specify cloud domain] -L 3307:10.132.218.32:3306 -N
+-ssh -i yourprivatekeyfile.ppk [SSH user]@[your specify cloud domain] -L 3307:10.132.219.186:3306 -N
 ```
 
 For example, the **Target** field will look something like this:
