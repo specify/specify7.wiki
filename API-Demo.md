@@ -532,3 +532,19 @@ curl -b cookies.txt -X DELETE \
 where `0` and `123456789` are replaced with the appropriate
 values. Again, if the version info is missing or out of date, an error
 will be returned.
+
+# Swagger UI API Pages
+Within every instance of Specify 7, there is API documentation using Swagger UI. This allows the REST API to be easily visualized and interacted with.
+
+View our demo here: (Login and password is sp7demofish)
+https://sp7demofish.specifycloud.org/documentation/api/tables/ - Tables API
+https://sp7demofish.specifycloud.org/documentation/api/operations/ - Operations API
+
+
+To view your instance's API, replace the base URL with your Specify 7 installation's hostname. (For example, `sp7demofish.specifycloud.org` would be replaced with`sp7.yourinstitution.org`)
+
+On the Tables API page, you can view and test the parameters associated with each supported database table as well as modify and view the responses.
+
+On the Operations API page, you can view and test the system operations endpoints requests and responses.
+
+
