@@ -44,14 +44,18 @@ get started.
    cd specify7
    ```
 
-3. Build the images and run the containers:
+3. Put a MySQL dump of the database you want to use into the `./seed_database` folder (name of the file does not matter)
+
+4. Build the images and run the containers:
    ```zsh
-   docker compose up
+   docker compose up --build
    # or, if you are on a legacy version:
-   docker-compose up
+   docker-compose up --build
    ```
 
-4. Make the code changes you want. Both the backend and the frontend
+   On subsequent runs, you don't have to provide the "--build" argument, unless the list of front-end or back-end dependencies has changed.
+
+5. Make the code changes you want. Both the backend and the frontend
    would be updated in real-time.
 
    If you want to receive audible notifications when the rebuild
@@ -61,6 +65,111 @@ get started.
 Afterward, you can stop the containers by pressing `Ctrl+C` or
 typing `docker compose down` in a separate terminal window.
 
+## Changing the schema version
+
+1. Open the `./docker-compose.yml` file
+2. Find the following lines:
+
+   ```yaml
+   specify6:                                                             
+     image: specifyconsortium/specify6-service:6.8.01   
+   ```
+
+3. Replace "6.8.01" with the desired version. [Full list of available versions](https://hub.docker.com/repository/registry-1.docker.io/specifyconsortium/specify6-service/tags?page=1&ordering=last_updated)
+
+3. Rebuild the containers:
+
+   ```sh
+   docker compose up --build
+   ```
+
+## Changing the branch
+
+1. Checkout the branch you want:
+
+   ```sh
+   git switch production
+   ```
+ 
+   [Full list of branches](https://github.com/specify/specify7/branches)
+
+2. Get the latest changes from GitHub:
+
+   ```sh
+   git pull
+   ```
+
+3. If the branch you are switcing from and the new one have the same dependencies, you don't have to stop the containers and rebuild them. Simply run `docker compose up` if containers are not yet running.
+  
+   If there were some dependency changes, or you are not sure, run `docker compose up --build` to rebuild the containers.
+
+## Changing the database
+
+1. Put the database dump into `./seed_database`
+2. SSH into the MariaDB container. You can do so by pressing the `>_` button next to the container name in Docker Dashboard, or by executing the following command in the terminal:
+
+   ```sh
+   # Assumming your container is named "specify7-mariadb-1":
+   docker exec -it specify7-mariadb-1 env TERM=xterm-256color /bin/sh
+   ```
+
+3. Run the following commands in order:
+
+   ```sh
+   # Navigate into the mounted volume in the container that holds the database dump
+   cd doc*
+   # List the files in that directory. If everything is correct, you should see the name of your database dump file
+   ls
+   # Connect to the database
+   mysql -uroot -proot
+   ```
+
+   ```sql
+   # Delete current database from the MariaDB server. This will delete all data. If you need to preserver data, make a database dump using `mysqldump` first
+   DROP DATABASE `specify`;
+   # Create a blank database
+   CREATE DATABASE `specify`;
+   # Select the database
+   USE `specify`;
+   # Import the database from the dump. Assuming your dump file is called "dump.sql":
+   SOURCE "./dump.sql";
+   # Disconnect from MySQL
+   EXIT;
+   ```
+
+   ```sh
+   # Disconnect from the container
+   exit;
+   ```
+
+4. Run database migrations. This step is needed only once for a database before it is used with Specify 7 for the first time or after a Specify 7 update.
+ 
+   ```sh
+   docker exec -it specify7-specify7-1 ve/bin/python manage.py migrate
+   ```
+
+After this, refresh the "Specify 7" window in your browser and log in again if prompted.
+
+## Connecting to database from outside the container
+
+1. Open `./docker-compose.yml`
+2. Find the section that begins with `mariadb:`
+3. Add a new line:
+
+   ```sql
+   mysql:
+      # Add these two lines line:
+      ports:
+      - '127.0.0.1:3306:3306'
+   ```
+
+4. Rebuild the containers:
+
+   ```sh
+   docker compose up --build
+   ```
+
+This would make database accessible at `localhost` with port `3306`.
 
 ## Running the server on a remote machine
 
@@ -81,6 +190,7 @@ here](https://docs.docker.com/engine/context/working-with-contexts/)
 them](https://blog.mikesir87.io/2019/08/using-ssh-connections-in-docker-contexts/)
 
 For example:
+
 ```zsh
 # Create a context
 docker context create maxxxxxdlp-pc --default-stack-orchestrator=swarm --docker "host=tcp://192.168.50.165:2375" --description "Home Ubuntu PC"
@@ -88,12 +198,13 @@ docker context create maxxxxxdlp-pc --default-stack-orchestrator=swarm --docker 
 
 Then, you can define default context like `docker context use maxxxxxdlp-pc`
 or define an alias and prepend it to your commands:
+
 ```zsh
 alias dd="DOCKER_CONTEXT=maxxxxxdlp-pc "
 dd docker container ls
 ```
 
-## Configuring Code Sync
+### Configuring Code Sync
 
 We need to update the remove server in real time as soon as any
 code changes are made. [mirror](https://github.com/stephenh/mirror) is
@@ -103,6 +214,7 @@ designed just for that task.
 Docker](https://github.com/stephenh/mirror#running-with-docker)
 
 The commands I used:
+
 ```zsh
 # Add this to your .zshrc file:
 alias sync_client='docker run --rm --init -it -u $(id -u):$(id -g) -v $(pwd):/data \
