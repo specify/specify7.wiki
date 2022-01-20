@@ -4,47 +4,26 @@ _Specify Collections Consortium, Updated January 2022_
 
 This page details the WorkBench, a component designed for importing data into Specify from external files. This page describes the concepts and behaviors of the WorkBench including advanced parameters for importing data. This is a hands-on, structured walkthrough available on a public evaluation server.
 
+***
+
 **Outline**
 
-1. Specify WorkBench Concepts
+1. [Specify WorkBench Concepts](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-specify-workbench-concepts) _Workflows, Data Sets, and Components_
 
-- Workflows
+> [Figure 1. Specify WorkBench Data Mapper](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#figure-1-specify-7-workbench-data-mapper)
+>
+> [Figure 2. Specify WorkBench Data Editor](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#figure-2-specify-workbench-data-editor)
+>
+> [Data Validation](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-specify-workbench-concepts)
 
-- Data Sets
+2. [Hands On Walk-Through](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-specify-workbench-concepts) _Getting Started, Mapping Data Set Columns to Database Fields, and Validating, Editing, and Uploading a Data Set)
 
-- WorkBench Components
+3. [Advanced WorkBench Settings](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-specify-workbench-concepts) _Parameterizing Matching Behavior, Allow Null Values, Use Default Values, and Must Match)
 
-	- Data Mapper
+4. [Data Set Migrations (for pre-Specify 7.6 installations)](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-specify-workbench-concepts)
 
-	- Data Editor
-	
-- Data Validation
+***
 
-	- New Cells
-
-	- Error Cells
-
-	- Ambiguation Errors
-
-2. Hands On Walk-Through
-
-- Getting Started
-
-- Mapping Data Set Columns to Database Fields
-
-- Validating, Editing, and Uploading a Data Set
-
-3. Advanced WorkBench Settings
-
-- Parameterizing Matching Behavior
-
-- Allow Null Values
-
-- Use Default Value
-
-- Must Match
-
-4. DataSet Migration for pre-Specify 7.6 installations
 
 ## **1. Specify WorkBench Concepts**
 
