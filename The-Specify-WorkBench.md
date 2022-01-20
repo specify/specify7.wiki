@@ -14,13 +14,13 @@ This page details the WorkBench, a component designed for importing data into Sp
 >
 > [Figure 2. Specify WorkBench Data Editor](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#figure-2-specify-workbench-data-editor)
 >
-> [Data Validation](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-specify-workbench-concepts)
+> [Data Validation](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-data-validation)
 
-2. [Hands On Walk-Through](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-specify-workbench-concepts) _Getting Started, Mapping Data Set Columns to Database Fields, and Validating, Editing, and Uploading a Data Set)
+2. [Hands On Walk-Through](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#2-hands-on----specify-workbench-walk-through) _Getting Started, Mapping Data Set Columns to Database Fields, and Validating, Editing, and Uploading a Data Set)
 
-3. [Advanced WorkBench Settings](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-specify-workbench-concepts) _Parameterizing Matching Behavior, Allow Null Values, Use Default Values, and Must Match)
+3. [Advanced WorkBench Settings](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#3-advanced-workbench-settings) _Parameterizing Matching Behavior, Allow Null Values, Use Default Values, and Must Match)
 
-4. [Data Set Migrations (for pre-Specify 7.6 installations)](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#1-specify-workbench-concepts)
+4. [Data Set Migrations (for pre-Specify 7.6 installations)](https://github.com/specify/specify7/wiki/The-Specify-WorkBench#4-workbench-and-data-set-migration-issue-for-pre-specify-76-installations)
 
 ***
 
