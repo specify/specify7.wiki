@@ -1,5 +1,13 @@
 # Instructions for setting up the development environment
 
+
+> NOTE:
+>
+> Development Docker composition is not suitable for Production use.
+>
+> For instructions on using Dockerized Specify 7 in production, contact support@specifysoftware.org
+
+
 This tutorial assumes basic knowledge of Docker and Docker Compose.
 
 You can read these tutorials on [Docker](https://docs.docker.com/get-started/)
