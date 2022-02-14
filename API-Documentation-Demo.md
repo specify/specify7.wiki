@@ -1,7 +1,7 @@
-How to use specifyweb API as a generic webservice.
+How to use Specify API as a generic webservice.
 ==========
 
-This is a simple introduction to accessing the specifyweb API using
+This is a simple introduction to accessing the Specify API using
 the `curl` command line utility. For legibility, JSON output is piped
 through a pretty-printer provided by the Python json library. It is
 hoped that these examples illustrate how the API could be utilized by
