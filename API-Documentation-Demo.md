@@ -1,4 +1,4 @@
-How to use Specify API as a generic webservice.
+How to use the Specify API as a generic webservice.
 ==========
 
 This is a simple introduction to accessing the Specify API using
