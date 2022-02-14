@@ -91,7 +91,7 @@ This section is a guided walk-through of managing Data Sets in the new WorkBench
 
 1. Point a web browser at: [http://workbench.test.specifycloud.org/](http://workbench.test.specifycloud.org/)
 
-2. Login to Specify 7 with username = demouser, password = demouser.
+2. Login to Specify 7.  Contact support@specifysoftware.org for username and password.
 
 3. Pick a collection to use. For demonstration purposes, we pre-imported external data files to create Data Sets for data mapping, validating, editing, and uploading in these databases: Fish Voucher, Fish Tissues, Entomology, Mammalogy, Invertebrate Paleontology, Lichens, and Vascular Plants. After choosing a collection, click on &quot;WorkBench&quot; in the top level menu to see if a Data Set (DS) is available. You can also exercise the WorkBench by importing your own data files, .xls, .xslx, or .csv file formats are supported. Remember the test server database refreshes every 24h, any imported Data Sets will be removed during the refresh and will need to be re-imported into the WorkBench.
 
