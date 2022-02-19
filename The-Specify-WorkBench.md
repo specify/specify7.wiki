@@ -2,7 +2,7 @@
 
 _Specify Collections Consortium, Updated January 2022_
 
-This page details the WorkBench, a component designed for importing data into Specify from external files. This page describes the concepts and behaviors of the WorkBench including advanced parameters for importing data. This is a hands-on, structured walkthrough available on a public evaluation server.
+This page provides detail on the Specify 7 WorkBench, a component designed for importing batches of data into Specify from external sources. This page describes the concepts and behaviors of the WorkBench including advanced parameters involved with data importation. This document includes a hands-on, structured walk-through for demonstration purposes available on a public Specify 7 evaluation server.
 
 ***
 
