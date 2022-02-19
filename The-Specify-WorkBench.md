@@ -2,7 +2,7 @@
 
 _Specify Collections Consortium, Updated January 2022_
 
-This document describes the Specify 7 WorkBench, a component designed for importing batches of data into a Specify collection database from external sources. This page describes the concepts, behavior, basic and advanced parameters of the WorkBench. This document includes a hands-on, structured walk-through for demonstration purposes available on a public Specify 7 evaluation server. The new WorkBench in Specify 7 was released in September 2021.
+This document describes the Specify 7 WorkBench, a component designed for importing batches of data into a Specify collection database from external sources. This page describes the concepts, behavior, basic and advanced parameters of the WorkBench. This document includes a hands-on, structured walk-through for demonstration and training utilizing a public Specify 7 evaluation server. The new WorkBench in Specify 7 was released in September 2021.
 
 ***
 
