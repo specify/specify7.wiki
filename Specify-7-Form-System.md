@@ -1,0 +1,906 @@
+Specify 7 form system is largely compatible with Specify 6. It offers lots of
+flexibility for the placement of fields on the form, enabling plugins and adding
+subforms/grids. Below is a general overview of how the form definition system
+works, which should be a helpful guide for editing form definitions.
+
+## General information
+
+Form definitions are cached by the browser. After any changes to the form
+definition, users may be required to clean cache for the changes to be
+reflected. To do that, open a form that was changed, then click on your user
+name to open the User Tools menu. There, select "Clean Cache" and restart the
+page afterward.
+
+When editing forms, it is very helpful to see the data model. Each Specify
+instance comes with a data model viewer. To open it, press on your user name to
+open the User Tools menu. Then, select "Data Model" under "Developer Tools". The
+data model viewer shows data model version that is currently used by your
+database. Alternatively, you can use the data model viewer from our demo server:
+[https://sp7demofish.specifycloud.org/specify/datamodel/](https://sp7demofish.specifycloud.org/specify/datamodel/)
+(username and password are sp7demofish.
+
+Forms can be edited using the embedded resource editor or using an external XML
+editor. To access form definitions for your database, click on your user name to
+open the User Tools menu. Then, select "Resources" from the list and then "View
+Sets" in the subsequent dialog. Then, select the appropriate view definition
+file from the sidebar (click on any header to expand it)
+
+## Column Definition
+
+In that file, scroll down to the `<viewdef>` tag. It would have several
+columnDef tags like this:
+
+```xml
+<columnDef>100px,2px,195px,5px,86px,2px,210px,5px,74px,2px,146px,15px,p:g
+</columnDef>
+<columnDef os="lnx">
+115px,2px,195px,5px,125px,2px,210px,5px,125px,2px,131px,15px,p:g
+</columnDef>
+<columnDef os="mac">
+130px,2px,215px,5px,138px,2px,260px,5px,138px,2px,155px,15px,p:g
+</columnDef>
+<columnDef os="exp">p,2px,min(p;220px),5px:g,p,2px,p,5px:g,p,2px,200px,p,p:g
+</columnDef>
+```
+
+Specify 7 reads column definitions from the `<columnDef os="lnx">` tag ( or
+`<columnDef>` as a fallback if the first one is missing)
+
+For compatibility reasons with Specify 6, every other column in the definition
+string is ignored (those are used as column separators in Specify 6).
+
+Thus, for the following string
+`115px,2px,195px,5px,125px,2px,210px,5px,125px,2px,131px,15px,p:g`, only these
+columns would be rendered: `115px,195px,125px,210px,125px,131px,p:g`.
+
+Each column that is defined like `115px` is interpreted as a fixed with in
+pixels in Specify 6, but Specify 7 interprets those as fractions instead to make
+forms more flexible.
+[Somewhat technical introduction to fractions](https://css-tricks.com/introduction-fr-css-unit/).
+
+If column is not defined as a pixel value (i.e, `p:g` or `p` or any other value)
+, its size would be dynamically determined based on the content within it. It
+may be desirable to define all columns as automatically sized to make future
+form edits simpler.
+
+## Row definition
+
+Inside the `<viewdef>` flat there is a `<rows>` tag that contains definitions
+for all rows.
+
+Each row is defined using the `<row>` tag.
+
+A row may be defined like this:
+
+```xml
+<row>
+  <cell type="label" labelfor="1" />
+  <cell type="field" id="1" name="catalogNumber" uitype="formattedtext" />
+  <cell type="label" labelfor="3" />
+  <cell
+    type="field"
+    id="3"
+    name="accession"
+    uitype="querycbx"
+    initialize="name=AccessionCO;title=AccessionCO"
+    isrequired="false"
+  />
+  <cell type="label" labelfor="100" />
+  <cell type="field" id="100" name="altCatalogNumber" uitype="querycbx" />
+</row>
+```
+
+## Cell definition
+
+Each cell contains several attributes (case insensitive).
+
+> Some less-common attributes for various cell types are specified in an encoded
+format inside the `initialize` attribute. For example
+`initialize="name=AccessionCO;title=AccessionCO"` (key-value pairs are separated
+by `;`, with `=` separating key from value. Key names are case-insensitive)
+
+Attributes:
+
+- `id` (string, optional)
+
+  Cell ID. Used to associate label with a cell
+
+- `colSpan` (number, optional, default: 1)
+
+  Make a cell span multiple columns. When using this attribute, make sure that
+  the total colSpan in a given row is not larger than the number of columns. If
+  row contains more fields that there are defined columns, extra fields would be
+  omitted.
+
+- `initialize` (string, optional)
+
+  One or multiple attributes in an encoded format ( i.e.
+  `align=left;visible=true`)
+
+  Attributes:
+
+  - `align` ('left' | 'center' | 'right', optional, default: 'left')
+
+    Alignment of content in the cell
+
+  - `visible` ('true' | 'false', optional, default: 'true')
+
+    Whether a field is visible. Invisible fields still take space on the form.
+    This is useful when an invisible field has a default value, which would be
+    saved to the database when the resource is saved.
+
+- `type` (one of multiple - see options below, required)
+
+  Described the type of the cell. Allowed cell types are described in the
+  following section
+
+## Cell Types
+
+Cell type is determined by the `type` attribute (case-insensitive) on a `cell`
+tag. A given cell type may expect additional attributes.
+
+### Label
+
+A text label for another cell
+
+Attributes:
+
+- `labelForCellId` (string, optional)
+
+  ID of the cell this label describes. While optional, this attribute is highly
+  encouraged for accessibility and usability reasons.
+
+  This attribute is not needed only in cases when label immediately proceeds a
+  field that does not have a label (but has ID), in which case label is
+  implicitly associated with the field.
+
+- `text` (string, optional)
+
+  Label text is usually taken automatically from the name of the field the label
+  is associated with. `text` attribute can be optionally provided to overwrite
+  the text content of the label.
+
+### Separator
+
+A vertical line that visually separates form parts.
+
+This cell type is commonly used in combination with the `colSpan` attribute to
+make the Separator span the whole length of the form.
+
+Attributes:
+
+- `label` (string, optional)
+
+  A separator may optionally contain a text label that would be printed right
+  above the separator.
+
+### SubView
+
+This cell type allows embedding (e.g. nesting) a form within a different form.
+
+This cell type is commonly used in combination with the `colSpan` attribute to
+make the SubView span the whole length of the form.
+
+Attributes:
+
+- `fieldName` (string, required)
+
+  The name of the relationship field from the current table to the table that
+  the SubView would be representing
+
+- `formType` ('Form' | 'FormTable', optional, default: 'Form', case-insensitive)
+
+  If equal to `FormTable`, subView would be displayed in grid view. Grid view is
+  a compact way to see and edit multiple records at once.
+
+- `viewName` (string, optional)
+
+  The name of the view the SubView is displaying. If not specified, the default
+  view for a related table would be used.
+
+- `initialize` (string, options)
+
+  One or more of the following attributes in an encoded format.
+
+  Attributes:
+
+  - `btn` ('true' | 'false', optional, default: 'false')
+
+    Whether SubView is displayed as a button on the form. Pressing the button
+    opens the SubView in a dialog window.
+
+  - `icon` (string, optional)
+
+    The name of the icon to display in the button if SubView is displayed as a
+    button. If omitted, the default icon for the related table is used.
+
+    [List of possible icons](https://github.com/specify/specify6/tree/master/src/edu/ku/brc/specify/images).
+
+- `sortField` (string, optional, case-insensitive)
+
+  A name of the field from the related table by which the records inside the
+  SubView should be sorted.
+
+  The default sort order is ascending. For descending order, prepend field name
+  with a minus sign.
+
+  For example: `-timestampCreated` or `id`.
+
+### Panel
+
+A cell that allows to further divide the table into smaller columns and rows.
+
+Column definitions are specified in the `columnDef` attribute.
+
+Rows are specified as children of the `<cell>` tag.
+
+Example:
+
+```xml
+<cell
+  type="panel"
+  id="16"
+  name="outerPanel"
+  coldef="100px,2px,76px"
+  colspan="3"
+>
+  <rows>
+    <row>
+      <cell type="label" label="Total Residues:" initialize="align=right" />
+      <cell
+        type="field"
+        id="residues"
+        name="totalResidues"
+        uitype="text"
+        readonly="true"
+      />
+    </row>
+    <row>
+      <cell type="label" label="Comp A:" initialize="align=right;fg=0,190,0" />
+      <cell
+        type="field"
+        id="compA"
+        name="compA"
+        uitype="text"
+        readonly="true"
+      />
+    </row>
+    <row>
+      <cell type="label" label="Comp G:" initialize="align=right;fg=200,70,0" />
+      <cell
+        type="field"
+        id="compG"
+        name="compG"
+        uitype="text"
+        readonly="true"
+      />
+    </row>
+    <row>
+      <cell type="label" label="Comp C:" initialize="align=right;fg=0,0,190" />
+      <cell
+        type="field"
+        id="compC"
+        name="compC"
+        uitype="text"
+        readonly="true"
+      />
+    </row>
+    <row>
+      <cell type="label" label="Comp T:" initialize="align=right;fg=190,0,0" />
+      <cell
+        type="field"
+        id="compT"
+        name="compT"
+        uitype="text"
+        readonly="true"
+      />
+    </row>
+    <row>
+      <cell type="label" label="Ambiguous:" initialize="align=right" />
+      <cell
+        type="field"
+        id="ambiguous"
+        name="ambiguousResidues"
+        uitype="text"
+        readonly="true"
+      />
+    </row>
+  </rows>
+</cell>
+```
+
+### Command
+
+A button that would do a certain command on the form it is placed on.
+
+Attributes:
+
+- `name` (string, required)
+
+  The name of the command to display. Can be one of the below:
+
+  - `generateLabelBtn`
+
+    Can be placed on any form. When pressed, would generate a label for a given
+    record.
+
+  - `ShowLoansBtn`
+
+    Can be placed on a form that has associated preparations. When pressed,
+    would show all loans associated with a record in a dialog.
+
+  - `ReturnLoan`
+
+    Can only be placed on the `Loan` form. When pressed, a dialog would open
+    with a list of preparation and a prompt to select some of them for return.
+
+- `label` (string, optional)
+
+  Label to be used inside the button.
+
+### Field
+
+The most commonly used cell type. Represents a single data model field.
+
+Attributes:
+
+- `fieldName` (string, optional, case-insensitive)
+
+  The name of the database field that this field represents. This attribute is
+  required for all field types, except for Plugins (some plugins overwrite field
+  name. See below for a description of plugins). If fieldName is omitted for a
+  non-Plugin field, a read-only field would be rendered.
+
+- `isRequired` ('true' | 'false', optional)
+
+  If true, the field is marked as required. Note, the field may also be required
+  if it is marked as required in the Schema Config on Specify Data model.
+
+- `uiType` (see possible values below, string, required, case-insensitive)
+
+  Determines how the field would be rendered on the form. See the list of
+  possible field types and their attributes below.
+
+## Field Types
+
+Field type is specified in the `uiType` attribute (case-insensitive) on a
+`<cell>` that has `type="field"`.
+
+Common field attributes:
+
+- `readOnly` ('true' | 'false', optional)
+
+  Whether a field is read-only. Read-only fields are not editable. Note, that
+  the field may also be marked as read-only in the Schema Configuration or
+  Specify Data Model.
+
+Possible field types:
+
+### Checkbox
+
+If checkbox has an `ignore` attribute that is equal to `true`, and a `name`
+attribute equal to one of 'printOnSave', 'generateInvoice' or '
+generateLabelChk' (case-insensitive), then that checkbox would be rendered as a
+`Print on Save` checkbox, which, if checked, would generate a label for a record
+when the record is saved.
+
+Besides that, the following attributes may be specified:
+
+- `default` ('true' | 'false', optional, default: 'false')
+
+  Whether the checkbox is checked by default.
+
+- `label` (string, optional)
+
+  A label that is to be placed next to the checkbox in the same cell.
+
+  If this cell already has a different cell of type Label pointing to it, this
+  attribute is ignored.
+
+  If the label is omitted, and the checkbox does not have any other label, the
+  field label is used as a label.
+
+### Textarea
+
+A resizable multi-line input field.
+
+Attributes:
+
+- `default` (string, optional)
+
+  The default value for the field.
+
+- `rows` (number, optional, default: 3)
+
+  Specifies the default height of the textarea in the number of lines.
+
+### TextareaBrief
+
+Like `Textarea`, but if the `rows` attribute is committed, its default value is
+`1`.
+
+### Text
+
+An input field for text, date, or numeric fields. The field is rendered as a
+date picker or a numeric field automatically based on the type of field in the
+data model.
+
+Attributes:
+
+- `default` (string, optional)
+
+  The default value for the field.
+
+- `initialize` (string, optional)
+
+  An encoded list of one or multiple of the following attributes:
+
+  - `min` (positive integer, optional)
+
+    If the field is not a numeric field, this attribute is ignored.
+
+    Specifies the minimum number a field can be set to.
+
+  - `max` (positive integer, optional)
+
+    If the field is not a numeric field, this attribute is ignored.
+
+    Specifies the maximum number a field can be set to.
+
+  - `step` (positive floating-point number, optional)
+
+    If the field is not a numeric field, this attribute is ignored.
+
+    Specifies the maximum precision for a number field (i.e., the step size).
+
+    For example:
+
+    - `step="0.01"` would set the precision to two decimal points.
+    - `step="0.000001"` would set the precision to two six points.
+    - `step="2"` would allow only even values
+    - `step="3.1415"` would allow only values that are multiples of 3.1415
+
+    If the database has a field that is stored with a higher precision, the
+    field would be rounded to the nearest value. If form is then saved, a
+    rounded version would be saved to the database.
+
+    [More information](https://www.w3schools.com/tags/att_input_step.asp)
+
+  Example: `initialize="min=0;max=100;step=0.1"`
+
+### ComboBox
+
+A picklist (a constrained input box or an input with suggested values).
+
+Attributes:
+
+- `default` (string, optional)
+
+  The default value for the field.
+
+  If the picklist is read-only (a read-only picklist is a picklist where you
+  can't add arbitrary values, which is different from a field being read-only),
+  the `default` attribute should match the `value` or `title` field for some
+  picklist item for the given pick list.
+
+- `pickList` (string, optional)
+
+  The name of the picklist to be used. If omitted, a default picklist for a
+  given field is used. You can assign the default picklist in the Schema
+  Configurator tool. If the picklist name did not match any existing picklist,
+  the field fallbacks to being a `Text` field.
+
+### QueryCbx
+
+A Query Combo Box is an input field that represents a -to-one relationship with
+a different table. It allows to create new records from a related table, edit
+them in a dialog, clone existing record, or search for a record using the
+defined search dialog or the query builder.
+
+Attributes:
+
+- `initialize` (string, optional)
+
+  An encoded list of one or multiple of the following attributes:
+
+  - `cloneBtn` ('true' | 'false', optional, default: 'false')
+
+    Whether Query Combo Box allows to clone a resource (i.e., make a copy).
+
+  - `name` (string, optional)
+
+    Name of the TypeSearch definition (specified in the `TypeSearches` app
+    resource file) to use for doing search in the search dialog. While optional,
+    many of the Query Combo Box features depend on this attribute.
+
+### Spinner
+
+A synonym for `Text` for compatibility reasons.
+
+It was previously used to represent numeric fields, but is no longer needed, as
+numeric fields are rendered as spinners automatically.
+
+### DspTextField
+
+Like `Text`, but it is always read-only, regardless of the `readOnly` attribute.
+It exists for compatibility reasons.
+
+### FormattedText
+
+A synonym for `Text` for compatibility reasons.
+
+### Plugin
+
+Definition for one of the plugins supported by the form system.
+
+Attributes:
+
+- `name` (one of the types described below, string, required, case-insensitive)
+
+  The type of the plugin. Some plugins may require additional attributes.
+
+  Plugin types are described below.
+
+## Plugin types
+
+Form system support several plugins. Plugin type is determined by the value of
+the `name` attribute (case-insensitive) on the `<cell>` with `type="field"` and
+`uitype="plugin"`.
+
+Supported plugins:
+
+### LatLonUI
+
+Plugin for specifying Latitude/Longitude fields.
+
+This plugin can only be placed on the Locality form.
+
+Attributes:
+
+- `initialize` (string, optional)
+
+  Can contain an encoded list of the following attributes:
+
+  - `step` (positive floating-point number, optional)
+
+    Same behaviour as the `step` attribute for the `Text` field. (see
+    description above).
+
+    The `step` attribute applies to `Lat1Text`, `Long1Text` `Lat2Text` and
+    `Long2Text` fields.
+
+### PartialDateUI
+
+Plugin for providing partial dates (for when full date is not known)
+
+Attributes:
+
+- `defaultValue` ('today', optional)
+
+  The only default value possible is "today" to set PartialDateUI to today's
+  date.
+
+- `initialize` (string, optional)
+
+  Can contain an encoded list of the following attributes:
+
+  - `df` (string, optional)
+
+    The name of the field to use to store the date. If omitted, `fieldName`
+    attribute would be used.
+
+  - `tp` (string, optional)
+
+    The name of the field to use to store the date precision setting.
+
+  - `defaultPrecision` ('year' | 'month-year' | 'full', optional)
+
+    Default precision to use.
+
+### CollectionRelOneToManyPlugin
+
+A one-to-many relationship between Collection Objects in different collections.
+
+This plugin can only be placed on the Collection Object form.
+
+Attributes:
+
+- `initialize` (string, required)
+
+  Must contain an encoded list of the following attributes:
+
+  - `relName` (string, required)
+
+    The name of the relationship field.
+
+### ColRelTypePlugin
+
+Like `CollectionRelOneToManyPlugin`, but relationship is `one-to-one`
+
+### LocalityGeoRef
+
+A button to open the GEOLocate embedded client.
+
+Can only be placed on the Locality form.
+
+### LocalityGoogleEarth
+
+A button to open the Leaflet map.
+
+Can only be placed on the Locality form.
+
+### WebLinkButton
+
+A WebLink field
+
+Attributes:
+
+- `initialize` (string, optional)
+
+  Can contain an encoded list of the following attributes:
+
+  - `webLink` (string, required)
+
+    The name of the web link to use. If omitted, the weblink that is assigned to
+    this field in the Schema Configurator would be used.
+
+  - `icon` (string, optional, default: 'WebLink')
+
+    The name of the icon to use.
+
+    [List of possible icons](https://github.com/specify/specify6/tree/master/src/edu/ku/brc/specify/images).
+
+### AttachmentPlugin
+
+A subview button that shows attachments for a given record.
+
+Can only be used with tables that can have associated attachments.
+
+If attachment server is not configured, the plugin would be disabled.
+
+### HostTaxonPlugin
+
+Displays a Query Combo Box for linking to a different collection.
+
+### PaleoMap
+
+An embedded paleo location map (powered by
+[paleolocation.org](https://paleolocation.org/))
+
+Can only be used on the Locality, Collection Object or Collecting Event forms.
+
+## Example
+
+Example view definition for Collection Object form:
+
+```xml
+<viewdef
+  type="form"
+  name="Collection Object"
+  class="edu.ku.brc.specify.datamodel.CollectionObject"
+  gettable="edu.ku.brc.af.ui.forms.DataGetterForObj"
+  settable="edu.ku.brc.af.ui.forms.DataSetterForObj"
+>
+  <desc><![CDATA[The Collection Object form.]]></desc>
+  <enableRules />
+
+  <columnDef>
+    100px,2px,195px,5px,86px,2px,210px,5px,74px,2px,146px,15px,p:g
+  </columnDef>
+  <columnDef os="lnx">
+    115px,2px,195px,5px,125px,2px,210px,5px,125px,2px,131px,15px,p:g
+  </columnDef>
+  <columnDef os="mac">
+    130px,2px,215px,5px,138px,2px,260px,5px,138px,2px,155px,15px,p:g
+  </columnDef>
+  <columnDef os="exp">
+    p,2px,min(p;220px),5px:g,p,2px,p,5px:g,p,2px,200px,p,p:g
+  </columnDef>
+  <rowDef auto="true" cell="p" sep="2px" />
+  <rows>
+    <row>
+      <cell type="label" labelfor="1" />
+      <cell type="field" id="1" name="catalogNumber" uitype="formattedtext" />
+      <cell type="label" labelfor="3" />
+      <cell
+        type="field"
+        id="3"
+        name="accession"
+        uitype="querycbx"
+        initialize="name=AccessionCO;title=AccessionCO"
+        isrequired="false"
+      />
+      <cell type="label" labelfor="100" />
+      <cell type="field" id="100" name="altCatalogNumber" uitype="querycbx" />
+    </row>
+    <row>
+      <cell type="label" labelfor="4" />
+      <cell
+        type="field"
+        id="4"
+        name="cataloger"
+        uitype="querycbx"
+        initialize="name=Agent;title=Catalog Agent"
+        isrequired="true"
+      />
+      <cell type="label" labelfor="5" />
+      <cell
+        type="field"
+        id="5"
+        uitype="plugin"
+        name="this"
+        initialize="name=PartialDateUI;df=catalogedDate;tp=catalogedDatePrecision"
+        uifieldformatter="Date"
+      />
+    </row>
+    <row>
+      <cell
+        type="subview"
+        viewname="Determination"
+        id="6"
+        name="determinations"
+        colspan="12"
+        rows="5"
+      />
+    </row>
+    <row>
+      <cell type="label" labelfor="7" />
+      <cell
+        type="field"
+        id="7"
+        name="collectingEvent"
+        uitype="querycbx"
+        initialize="name=CollectingEvent;clonebtn=true"
+        colspan="9"
+      />
+    </row>
+    <row>
+      <cell
+        type="subview"
+        viewname="Preparation"
+        id="8"
+        name="preparations"
+        defaulttype="table"
+        colspan="12"
+        rows="3"
+      />
+    </row>
+    <row>
+      <cell type="label" label="Tissues:" initialize="align=left;" />
+      <cell
+        type="field"
+        id="colrel"
+        uitype="plugin"
+        name="this"
+        initialize="name=CollectionRelOneToManyPlugin;relname=Has Tissue;"
+        colspan="9"
+      />
+    </row>
+    <row>
+      <cell
+        type="subview"
+        id="15"
+        viewname="FishAttributes"
+        name="collectionObjectAttribute"
+        colspan="12"
+      />
+    </row>
+    <row>
+      <cell type="label" label="Total Count:" initialize="align=right" />
+      <cell
+        type="field"
+        id="tq"
+        name="totalCountAmt"
+        uitype="text"
+        readonly="true"
+      />
+      <cell type="label" label="Actual Count:" initialize="align=right" />
+      <cell
+        type="field"
+        id="ti"
+        name="actualTotalCountAmt"
+        uitype="text"
+        readonly="true"
+      />
+    </row>
+    <row>
+      <cell type="separator" label="Attachments" colspan="12" />
+    </row>
+    <row>
+      <cell
+        type="subview"
+        id="attachments"
+        viewname="ObjectAttachment"
+        name="collectionObjectAttachments"
+        initialize="btn=true;icon=CollectionObjectAttachment"
+        colspan="2"
+      />
+      <cell
+        type="field"
+        id="113"
+        uitype="checkbox"
+        name="generateLabelChk"
+        label="Generate Label on Save"
+        ignore="true"
+        default="true"
+        initialize="visible=false"
+        colspan="2"
+      />
+      <cell
+        type="command"
+        id="114"
+        name="generateLabelBtn"
+        label="Generate Label"
+        ignore="true"
+        default="true"
+        initialize="visible=false"
+        colspan="2"
+      />
+      <cell
+        type="subview"
+        id="dnas"
+        name="dnaSequences"
+        viewname="DNASequence"
+        initialize="btn=true;align=left"
+      />
+      <cell
+        type="subview"
+        id="22"
+        name="collectionObjectCitations"
+        viewname="CollectionObjectCitation"
+        initialize="btn=true;align=left"
+      />
+    </row>
+    <row>
+      <cell type="label" labelfor="115" />
+      <cell
+        type="field"
+        id="115"
+        name="reservedText"
+        uitype="plugin"
+        initialize="name=WebLinkButton;weblink=CTScan"
+        colspan="3"
+      />
+    </row>
+    <row>
+      <cell type="separator" label="" colspan="12" />
+    </row>
+    <row>
+      <cell type="label" labelfor="2" />
+      <cell type="field" id="2" name="text2" uitype="text" />
+      <cell type="label" labelfor="10" />
+      <cell
+        type="field"
+        id="10"
+        name="modifiedByAgent"
+        uitype="label"
+        readonly="true"
+        uifieldformatter="Agent"
+      />
+      <cell type="label" labelfor="11" />
+      <cell
+        type="field"
+        id="11"
+        name="timestampModified"
+        uitype="label"
+        readonly="true"
+      />
+      <cell type="label" label="" />
+    </row>
+    <row>
+      <cell type="separator" label="" colspan="12" />
+    </row>
+    <row>
+      <cell type="label" labelfor="150" />
+      <cell
+        type="field"
+        id="150"
+        name="guid"
+        uitype="text"
+        readonly="true"
+        colspan="4"
+      />
+    </row>
+  </rows>
+</viewdef>
+```
