@@ -1,8 +1,8 @@
   * [Home page](./Home)
   * For Collection Managers
-    * [Specify 7 Form System](./Specify-7-Form-System)
+    * [Form System](./Form-System)
     * [Specify 6 Remote Access](./Specify-6-Remote-Access)
-    * [The Specify WorkBench](./The-Specify-WorkBench)
+    * [Make titles more consistent](./WorkBench)
   * For Techinal support staff
     * [Darwin Core Archive Publishing](./Darwin-Core-Archive-Publishing)
     * [API Documentation Demo](./API-Documentation-Demo)
