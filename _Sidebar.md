@@ -1,3 +1,4 @@
+  * [Home page](./Home)
   * For Collection Managers
     * [Specify 7 Form System](./Specify-7-Form-System)
     * [Specify 6 Remote Access](./Specify-6-Remote-Access)
