@@ -431,6 +431,23 @@ Attributes:
 
   The default value for the field.
 
+  For date fields, can set this to `today` to initialize the field to today's date. Relative dates are also supported. Example formats:
+
+  ```
+  today + 2 days
+  today + 14 weeks
+  today + 1 month
+  today - 1 year
+  ```
+
+  Or, can use an absolute date (using full date or partial date format defined in your remote refs)
+
+  ```
+  01/01/2022
+  2022-01-02
+  05/2022
+  ```
+
 - `initialize` (string, optional)
 
   An encoded list of one or multiple of the following attributes:
@@ -575,10 +592,24 @@ Plugin for providing partial dates (for when full date is not known)
 
 Attributes:
 
-- `defaultValue` ('today', optional)
+- `default` (string, optional)
 
-  The only default value possible is "today" to set PartialDateUI to today's
-  date.
+  Can set this to `today` to initialize the field to today's date. Relative dates are also supported. Example formats:
+
+  ```
+  today + 2 days
+  today + 14 weeks
+  today + 1 month
+  today - 1 year
+  ```
+
+  Or, can use an absolute date (using full date or partial date format defined in your remote prefs)
+
+  ```
+  01/01/2022
+  2022-01-02
+  05/2022
+  ```
 
 - `initialize` (string, optional)
 
