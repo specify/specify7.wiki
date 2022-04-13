@@ -188,9 +188,9 @@ Attributes:
   The name of the relationship field from the current table to the table that
   the SubView would be representing
 
-- `formType` ('Form' | 'FormTable', optional, default: 'Form', case-insensitive)
+- `formType` ('Form' | 'Table', optional, default: 'Form', case-insensitive)
 
-  If equal to `FormTable`, subView would be displayed in grid view. Grid view is
+  If equal to `Table`, subView would be displayed in grid view. Grid view is
   a compact way to see and edit multiple records at once.
 
 - `viewName` (string, optional)
