@@ -351,6 +351,10 @@ Attributes:
   name. See below for a description of plugins). If fieldName is omitted for a
   non-Plugin field, a read-only field would be rendered.
 
+  The field name can also come from a related table, in which case you would
+  combine the relationship name and related table field name with a period in between
+  (i.e `agent.lastName`). Such fields would be rendered as read-only.
+
 - `isRequired` ('true' | 'false', optional)
 
   If true, the field is marked as required. Note, the field may also be required
