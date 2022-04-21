@@ -15,7 +15,4 @@ Without adequate IT support to maintain a secure database server? With the Speci
 
 The Specify Cloud hosting service provides access to Specify 7 databases including linked media file attachments, through any web browser with no Specify or MySQL software to install or database server computer to maintain. With Specify Cloud, we pre-install Specify 7 on a fast, high-availability, internet server to create a secure, managed platform for hosting and serving your collection data.
 
-Specify Cloud Hosting is available with a Solutions membership in the Specify Collections Consortium and is priced based on the amount of storage used: $250 for 5 GB and $500 for 50 GB. One-time setup costs are also applicable. For more information about our hosting service please contact us at [membership@specifysoftware.org](mailto:membership@specifysoftware.org).
-
-
 
