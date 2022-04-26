@@ -53,7 +53,7 @@ Thus, for the following string
 `115px,2px,195px,5px,125px,2px,210px,5px,125px,2px,131px,15px,p:g`, only these
 columns would be rendered: `115px,195px,125px,210px,125px,131px,p:g`.
 
-Each column that is defined like `115px` is interpreted as a fixed with in
+Each column that is defined like `115px` is interpreted as a fixed width in
 pixels in Specify 6, but Specify 7 interprets those as fractions instead to make
 forms more flexible.
 [Somewhat technical introduction to fractions](https://css-tricks.com/introduction-fr-css-unit/).
