@@ -2,7 +2,7 @@
   * For Collection Managers
     * [Form System](./Form-System)
     * [Specify 6 Remote Access](./Specify-6-Remote-Access)
-    * [Make titles more consistent](./WorkBench)
+    * [WorkBench](./WorkBench)
   * For Techinal support staff
     * [Darwin Core Archive Publishing](./Darwin-Core-Archive-Publishing)
     * [API Documentation Demo](./API-Documentation-Demo)
