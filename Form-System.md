@@ -60,8 +60,8 @@ forms more flexible.
 
 If column is not defined as a pixel value (i.e, `p:g` or `p` or any other value)
 , its size would be dynamically determined based on the content within it. It
-may be desirable to define all columns as automatically sized to make future
-form edits simpler.
+may be desirable to define all columns as automatically sized to make column sizes
+flexible.
 
 ## Row definition
 
