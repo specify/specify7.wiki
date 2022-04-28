@@ -1,7 +1,9 @@
-Since Specify version 7.7.00, managers can customize the splash screen by setting a `sp7.welcomeScreenUrl` key in App Resources > Remote User Prefs.
+Since Specify version 7.7, splash screen can be customized in user preferences.
 
-The key can be set to a URL to an image or an HTML page that would be embedded in an iframe.
+Among available options are displaying a custom image or an embedded webpage.
 
-Recommended image size is 950x473.
+If you chose a custom image, it would replace the Specify 7 image. For reference, the size of the default image is 950x473. The custom image would be scaled automatically to fit in the available space.
+
+Alternatively, you can select to embed a webpage by specifying it's URL. It could be your institution's policy document, a statistics page, or just something interesting for fun.
 
 Note, modern web browsers may not allow embedding a cross-orign webpage without proper response headers. When embedding an HTML page, make sure the page serves properer [`Access-Control-Allow-Origin`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin) and [`X-Frame-Options`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options) headers.
