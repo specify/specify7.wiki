@@ -52,7 +52,7 @@ get started.
    cd specify7
    ```
 
-3. Put a MySQL dump of the database you want to use into the `./seed_database` folder (name of the file does not matter)
+3. Put a MySQL dump of the database you want to use into the `./seed-database` folder (name of the file does not matter)
 
 4. Build the images and run the containers:
    ```zsh
