@@ -216,15 +216,15 @@ Attributes:
 
     [List of possible icons](https://github.com/specify/specify6/tree/master/src/edu/ku/brc/specify/images).
 
-- `sortField` (string, optional, case-insensitive)
+  - `sortField` (string, optional, case-insensitive)
 
-  A name of the field from the related table by which the records inside the
-  SubView should be sorted.
+    A name of the field from the related table by which the records inside the
+    SubView should be sorted.
 
-  The default sort order is ascending. For descending order, prepend field name
-  with a minus sign.
+    The default sort order is ascending. For descending order, prepend field name
+    with a minus sign.
 
-  For example: `-timestampCreated` or `id`.
+    For example: `-timestampCreated` or `id`.
 
 ### Panel
 
