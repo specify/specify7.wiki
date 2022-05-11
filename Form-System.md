@@ -246,6 +246,8 @@ A cell that allows to further divide the table into smaller columns and rows.
 
 Column definitions are specified in the `columnDef` attribute.
 
+An optional "panelType" attribute is supported. If `panelType="buttonbar"`, then Panel would be horizontally centered on the page.
+
 Rows are specified as children of the `<cell>` tag.
 
 Example:
