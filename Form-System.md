@@ -103,7 +103,9 @@ Attributes:
 
 - `id` (string, optional)
 
-  Cell ID. Used to associate label with a cell
+  The unique cell identifier within the form or subform. Used to associate label with a cell.
+
+  IDs do not have to be unique to it's parent form other sibling subforms, or its child subforms.
 
 - `colSpan` (number, optional, default: 1)
 
@@ -173,6 +175,18 @@ Attributes:
 
   A separator may optionally contain a text label that would be printed right
   above the separator.
+
+- `icon` (string, optional)
+
+  The name of the icon that will be displayed in the separator
+
+  [List of possible icons](https://github.com/specify/specify6/tree/master/src/edu/ku/brc/specify/images).
+
+- `forClass` (table name, optional, case-insensitive)
+
+  The name of the data model table to get an icon and label from.
+  If provided, this overwrites the value of `label` and `icon` attributes.
+  You can get the list of table names from the schema config or data model viewer in Specify 7.
 
 ### SubView
 
@@ -337,6 +351,8 @@ Attributes:
 - `label` (string, optional)
 
   Label to be used inside the button.
+
+For reference, there also is a [description of cell types and their attributes as interpreted Specify 6](https://github.com/specify/specify6/blob/master/UIControls.xml)
 
 ### Field
 
