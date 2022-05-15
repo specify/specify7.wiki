@@ -8,6 +8,7 @@
     * [API Documentation Demo](./API-Documentation-Demo)
     * [Adding Custom Tile Servers](./Adding-Custom-Tile-Servers)
     * [Customizing the splash screen](./Customizing-the-splash-screen)
+    * [Setting default user preferences](./Setting-default-user-preferences)
     * [Fedora Install](./Fedora-Install)
     * [Multiple Databases](./Multiple-Databases)
     * [Postgres Migration](./Postgres-Migration)
