@@ -117,19 +117,13 @@ Attributes:
 - `initialize` (string, optional)
 
   One or multiple attributes in an encoded format ( i.e.
-  `align=left;visible=true`)
+  `align=left;name=AccessionCO;title=AccessionCO`)
 
   Attributes:
 
   - `align` ('left' | 'center' | 'right', optional, default: 'left')
 
     Alignment of content in the cell
-
-  - `visible` ('true' | 'false', optional, default: 'true')
-
-    Whether a field is visible. Invisible fields still take space on the form.
-    This is useful when an invisible field has a default value, which would be
-    saved to the database when the resource is saved.
 
 - `type` (one of multiple - see options below, required)
 
