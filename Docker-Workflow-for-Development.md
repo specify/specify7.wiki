@@ -238,3 +238,14 @@ alias sync_server='docker run \
 
 Then just run `sync_server` on the server and `sync_client` on
 the client machine.
+
+## Overwriting default preferences
+
+The easiest way currently to override Specify settings that aren't connected to an environment variable in a Docker container is:
+
+1. Copy the `local_specify_settings.py` out of the container 
+   `docker-compose exec specify7 cat /opt/specify7/settings/local_specify_settings.py > override_specify_settings.py`
+1. Make the desired changes in `override_specify_settings.py`
+1. Mount the modified settings file on top of the file in the container by adding 
+    `- "./override_specify_settings.py:/opt/specify7/settings/local_specify_settings.py"` 
+    to the volumes section of specify7 service.
