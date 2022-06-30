@@ -327,7 +327,7 @@ Attributes:
 
 - `name` (string, required)
 
-  The name of the command to display. Can be one of the below:
+  The name of the command to display. Can be one of the following:
 
   - `generateLabelBtn`
 
@@ -349,6 +349,10 @@ Attributes:
   Label to be used inside the button.
 
 For reference, there also is a [description of cell types and their attributes as interpreted Specify 6](https://github.com/specify/specify6/blob/master/UIControls.xml)
+
+### Blank
+
+A blank cell. Can be used to adjust spacing when building complex layouts.
 
 ### Field
 
