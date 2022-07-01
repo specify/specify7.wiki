@@ -87,3 +87,22 @@ The `production` branch always has the most recent bug fixes and issues improvem
 Once a month, `production` branch undergoes general testing, at which point it is tagged and a new version number is assigned.
 
 Users should always update to the latest tagged version. If there is a bug on the tagged version and, after being reported, it gets fixed on the `production` branch, the user should update to the `edge` DockerHub tag
+
+## Milesontes
+
+After an issue is fully fixed and tested, it needs to be added to an appropriate milestone.
+The milestone corresponds to a Specify 7 version that this issue fix would be included in.
+
+There are two milestones for each Specify 7 version.
+
+For example, for the `7.7.0` release, there is a [`7.7.0`](https://github.com/specify/specify7/milestone/21) milestone and the [`7.7.0 (internal bugs)`](https://github.com/specify/specify7/milestone/22) milestone.
+
+The first one is for all issues that can potentially go into release notes or would potentially be interesting to a casual user. These would be feature additions or major bug fixes. A link to this milestone should be included in an announcement for a new release.
+
+Everything else should go into the internal bugs milestone. This would include all small feature additions that are not important enough to be included in release notes, fixes of bugs that did not affect everyone or issues that have been introduced in the process of development of the new release.
+
+Thanks to these two milestones, you will always be able to see what Specify 7 version an issue belongs too, and how many bugs have been fixed in total in a given release.
+
+After the issue is in an appropriate milestone, the issue can be closed.
+
+After a release is made, the milestone should be closed.
