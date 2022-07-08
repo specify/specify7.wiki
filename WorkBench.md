@@ -87,7 +87,7 @@ For that reason disambiguation errors, if there are any, should usually be corre
 
 This section is a guided walk-through of managing Data Sets in the new WorkBench using a demonstration installation of Specify 7. The demonstration server is linked to an active development branch of Specify; if we make software changes, a new software build will be automatically installed at the top of the hour. If you are exploring this version and the server stops responding, check the clock--if it is on the hour, an updated version is probably being installed. Also the demonstration database used by this demonstration server refreshes once a day at: 3:00 UTC. The refresh replaces the database and Data Sets with fresh copies. Any uploaded test data will be erased with the refresh. If you find a demo Data Set has been uploaded or mutilated, please come back for a fresh copy after the daily refresh. We have not prevented concurrent access and for testing there is only one user &quot;Demouser&quot;. It is possible that someone else could log-on and try to edit the same Data Set at the same time.
 
-1. **Getting Started**
+**Getting Started**
 
 1. Point a web browser at: [http://workbench.test.specifycloud.org/](http://workbench.test.specifycloud.org/)
 
@@ -167,15 +167,15 @@ A simple usage scenario would be where one has a well-curated Taxon table, and a
 
 This setting functions similarly to &quot;Always Ignore&quot; but in this case only applies to Data Set column cells that are blank. Normally, the WorkBench treats empty cells in the Data Set as values, so that if a mapped cell is empty and the corresponding database field contains data, a new record would be created in a database table because an empty cell would not match the contents of the database field. A usage example for this Match parameter option would be where a Data Set contains Taxon entries including a column containing taxon authors and publication dates, but where for some rows in the Data Set Taxon cells in that column are empty. The desired matching behavior of the WorkBench would be to ignore the blank cells in that column, and to not create a new Taxon record due to a cell without an author/date value. In summary, when &quot;Ignore when Blank&quot; is set, Specify will not use the blank cells for determining a match and therefore do not cause new records in that table to be created.
 
-**b. &quot;Allow Null Values&quot; [Default: On]**
+**a. &quot;Allow Null Values&quot; [Default: On]**
 
 When &quot;On&quot;, Data Set cells containing the &quot;null&quot; value and visualized as blank cells will be considered valid for uploading, unless the Specify database schema or interface schema are configured to not allow blank or null values in the field, in that case the WorkBench will highlight them as errors and prevent the DS from uploading. If this parameter is set to &quot;Off&quot; for a Data Set column, and if the upload would create a null value for that field, the WorkBench will highlight the cells as errors and prevent the DS from uploading. Blanks in DS cells are generally evaluated as nulls.
 
-**c. &quot;Use Default Value&quot;**
+**b. &quot;Use Default Value&quot;**
 
 This parameter allows a default value to be specified in the Upload Plan for cells in the designated Data Set column. When set, blank cells in the column will be filled with the default value when uploaded while any existing values will be uploaded as is. If a blank string is set as the default, it will upload a blank string, and the &quot;Allow Null Values&quot; setting will be ignored. Setting a default value does not affect the &quot;Ignore When Blank&quot; behavior allowing blank cells to still be ignored rather than attempting to match the specified default value.
 
-**d. &quot;Must Match&quot;**
+**c. &quot;Must Match&quot;**
 
 Designating any Specify database table as &quot;Must Match&quot; tells the WorkBench not to create new records in that database table if it detects new data in the DS in columns mapped to that table. This optional preference enables upload workflows where the existing contents of a table, e.g. Taxon table records might need to be protected (as read only) so that new records are not created during Collection Object uploads. In this example, if the WorkBench evaluates matches between DS cells with Taxon table records and determines that the DS has new data, it will reject the DS row and prevent the entire DS from uploading. Note this parameter operates at the database table level and overrides any conflicting settings. Activating this setting ensures that no new data is uploaded to the designated table, effectively making it read-only for the Data Set upload process.
 
