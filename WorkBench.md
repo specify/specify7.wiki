@@ -87,7 +87,7 @@ For that reason disambiguation errors, if there are any, should usually be corre
 
 This section is a guided walk-through of managing Data Sets in the new WorkBench using a demonstration installation of Specify 7. The demonstration server is linked to an active development branch of Specify; if we make software changes, a new software build will be automatically installed at the top of the hour. If you are exploring this version and the server stops responding, check the clock--if it is on the hour, an updated version is probably being installed. Also the demonstration database used by this demonstration server refreshes once a day at: 3:00 UTC. The refresh replaces the database and Data Sets with fresh copies. Any uploaded test data will be erased with the refresh. If you find a demo Data Set has been uploaded or mutilated, please come back for a fresh copy after the daily refresh. We have not prevented concurrent access and for testing there is only one user &quot;Demouser&quot;. It is possible that someone else could log-on and try to edit the same Data Set at the same time.
 
-**Getting Started**
+**a.Getting Started**
 
 1. Point a web browser at: [http://workbench.test.specifycloud.org/](http://workbench.test.specifycloud.org/)
 
