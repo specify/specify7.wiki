@@ -22,7 +22,7 @@ On Linux and Mac systems the SSH public key can be found in
 exist, it can be created with the `ssh-keygen` command.
 
 #### Windows
-On Windows, download `putty.exe` and `puttygen.exe` from the PuTTY [download site](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html).
+On Windows, download `putty.exe` and `puttygen.exe` from the PuTTY [download site](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
 Put these files into a place you can remember, such as `C:\Users\username\My Documents\SpecifySSHTunnel`. Run the `puttygen.exe` file and click *generate*. Follow the on-screen instructions until you have generated a public and private key. Once the keys are generated, click *Save public key*. This is the file that you will need to send to Specify support. Paste that key into an email to support@specifysoftware.org titles Key for SSH Portal.
 
 ### Opening the tunnel
@@ -82,12 +82,11 @@ lost the connection may hang.
 ### Obtaining a master key
 
 To login with Specify 6 each user will need an encrypted master
-key. In Specify 7 click on your user name and select *Generate Specify
-6 Master Key* in the resulting dialog. You will be prompted for your
+key. In Specify 7 click on your user name and select *Generate Master Key* in the User Tools dialog. You will be prompted for your
 user password before the key is generated. This key will be valid
 until the user or master password is changed.
 
-### Loging in with Specify 6
+### Logging in with Specify 6
 
 In the Specify 6 login dialog select *More Information* and fill out
 the fields as follows:
