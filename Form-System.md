@@ -125,6 +125,14 @@ Attributes:
 
     Alignment of content in the cell
 
+  - `invisible` (boolean, optional, default: false)
+
+    **Introduced in Specify 7.7.1**
+
+    If true, the cell is made invisible. Invisible cells still take up space, but can not be edited by the user.
+
+    This is most useful in combination with default values as it allows to set a value for some field when a new record is being created.
+
 - `type` (one of multiple - see options below, required)
 
   Described the type of the cell. Allowed cell types are described in the
