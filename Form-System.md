@@ -606,6 +606,12 @@ Attributes:
     The `step` attribute applies to `Lat1Text`, `Long1Text` `Lat2Text` and
     `Long2Text` fields.
 
+  - `latLongType` ('Point' | 'Line' | 'Rectangle', case-insensitive, optional, default: 'Point')
+
+    **Introduced in Specify 7.7.1**
+
+    Default coordinate type when creating new resources.
+
 ### PartialDateUI
 
 Plugin for providing partial dates (for when full date is not known)
