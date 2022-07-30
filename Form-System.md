@@ -114,6 +114,14 @@ Attributes:
   row contains more fields that there are defined columns, extra fields would be
   omitted.
 
+- `invisible` (boolean, optional, default: false)
+
+  **Introduced in Specify 7.7.1**
+
+  If true, the cell is made invisible. Invisible cells still take up space, but can not be edited by the user.
+
+  This is most useful in combination with default values as it allows to set a value for some field when a new record is being created.
+
 - `initialize` (string, optional)
 
   One or multiple attributes in an encoded format ( i.e.
@@ -124,14 +132,6 @@ Attributes:
   - `align` ('left' | 'center' | 'right', optional, default: 'left')
 
     Alignment of content in the cell
-
-  - `invisible` (boolean, optional, default: false)
-
-    **Introduced in Specify 7.7.1**
-
-    If true, the cell is made invisible. Invisible cells still take up space, but can not be edited by the user.
-
-    This is most useful in combination with default values as it allows to set a value for some field when a new record is being created.
 
 - `type` (one of multiple - see options below, required)
 
