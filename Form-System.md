@@ -676,7 +676,7 @@ Attributes:
 
   - `relName` (string, required)
 
-    The name of the relationship field.
+    The name of the relationship. To see the list of defined collection relationships, Run a query on the `name` field of the `CollectionRelType` table.
 
 ### ColRelTypePlugin
 
