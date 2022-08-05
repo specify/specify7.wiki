@@ -158,10 +158,10 @@ Attributes:
   field that does not have a label (but has ID), in which case label is
   implicitly associated with the field.
 
-- `text` (string, optional)
+- `label` (string, optional)
 
   Label text is usually taken automatically from the name of the field the label
-  is associated with. `text` attribute can be optionally provided to overwrite
+  is associated with. `label` attribute can be optionally provided to overwrite
   the text content of the label.
 
 ### Separator
