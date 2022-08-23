@@ -500,10 +500,10 @@ Attributes:
 
     For example:
 
-    - `step="0.01"` would set the precision to two decimal points.
-    - `step="0.000001"` would set the precision to two six points.
-    - `step="2"` would allow only even values
-    - `step="3.1415"` would allow only values that are multiples of 3.1415
+    - `step=0.01` would set the precision to two decimal points.
+    - `step=0.000001` would set the precision to two six points.
+    - `step=2` would allow only even values
+    - `step=3.1415` would allow only values that are multiples of 3.1415
 
     If the database has a field that is stored with a higher precision, the
     field would be rounded to the nearest value. If form is then saved, a
