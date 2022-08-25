@@ -43,8 +43,10 @@ columnDef tags like this:
 </columnDef>
 ```
 
+These would be used by forms and sub forms.
+
 Specify 7 reads column definitions from the `<columnDef os="lnx">` tag ( or
-`<columnDef>` as a fallback if the first one is missing)
+`<columnDef>` as a fallback if the first one is missing).
 
 For compatibility reasons with Specify 6, every other column in the definition
 string is ignored (those are used as column separators in Specify 6).
@@ -62,6 +64,17 @@ If column is not defined as a pixel value (i.e, `p:g` or `p` or any other value)
 , its size would be dynamically determined based on the content within it. It
 may be desirable to define all columns as automatically sized to make column sizes
 flexible.
+
+### Customizing form table column widths
+
+Form Tables by default use automatic sizing for all columns. You can optionally overwrite
+that by adding a `<columnDef os="table">` tag.
+
+Example:
+
+```xml
+<columnDef os="table">100px,0,200px,0,250px,0,p:g,0,p:g</columnDef>
+```
 
 ## Row definition
 
