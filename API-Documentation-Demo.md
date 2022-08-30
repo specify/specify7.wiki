@@ -427,6 +427,25 @@ thing to notice is that related objects can either be referenced by
 links to their resources or have their data included *in line* in the
 parent resource.
 
+> Example of a link:
+> 
+> ```json5
+> "createdbyagent": "/api/specify/agent/1/",
+> ```
+>
+> Example of inline:
+> ```json5
+> "determinations": [
+>   // Array of records here
+>   ...
+> }
+> ```
+>
+> Whether related object is inline or not depends on whether the relationship is marked as “Dependent” in the data model.
+>
+> You can open the “Database Schema” from the “User Tools” menu, then click on the “Collection Object” table, and see that in the list of relationships, “Determinations” is dependent, whereas “Created By Agent” is not.
+>
+
 The URIs for resources take the form `/api/specify/TABLE/ID/`. To
 retrieve a collection of resources use URIs of the form
 `/api/specify/TABLE/`.
