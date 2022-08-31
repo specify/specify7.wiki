@@ -479,6 +479,7 @@ Attributes:
   today + 14 weeks
   today + 1 month
   today - 1 year
+  today + 3000 seconds
   ```
 
   Or, can use an absolute date (using full date or partial date format defined in your remote refs)
