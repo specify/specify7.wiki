@@ -692,6 +692,10 @@ Attributes:
 
     The name of the relationship. To see the list of defined collection relationships, Run a query on the `name` field of the `CollectionRelType` table.
 
+- `formatting` (string, optional, case-sensitive)
+
+  The name of the Collection Object formatter to use. If not provided, the default formatter would be used.
+
 ### ColRelTypePlugin
 
 Like `CollectionRelOneToManyPlugin`, but relationship is `one-to-one`
