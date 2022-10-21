@@ -698,7 +698,7 @@ Attributes:
 
 ### ColRelTypePlugin
 
-Like `CollectionRelOneToManyPlugin`, but relationship is `one-to-one`
+Like `CollectionRelOneToManyPlugin`, but relationship is `one-to-one`. Same attributes are supported
 
 ### LocalityGeoRef
 
