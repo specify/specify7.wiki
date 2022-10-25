@@ -1,12 +1,19 @@
 # Instructions for setting up the development environment
 
-
-> NOTE:
+> **NOTE: Development Docker composition is not suitable for Production use.**
+> 
+> This is a [Development Docker composition](https://github.com/specify/specify7/blob/production/docker-compose.yml) of Specify 7
 >
-> Development Docker composition is not suitable for Production use.
+> It has nice features like hot reloading and debugging support
 >
-> For instructions on using Dockerized Specify 7 in production, contact support@specifysoftware.org
-
+> However, it is not suited for production use due to memory leaks and security
+> issues
+>
+> Though, you can use it for evaluation of Specify 7
+>
+> Members of Specify Collections Consortium get access to production-ready
+> Docker compositions. Please contact us at support@specifysoftware.org
+> if you would like to get access
 
 This tutorial assumes basic knowledge of Docker and Docker Compose.
 
