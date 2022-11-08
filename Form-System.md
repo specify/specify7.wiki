@@ -358,7 +358,7 @@ Attributes:
   - `ShowLoansBtn`
 
     Can be placed on a form that has associated preparations. When pressed,
-    would show all loans associated with a record in a dialog.
+    would show all interactions/transactions associated with a record in a dialog.
 
   - `ReturnLoan`
 
