@@ -53,6 +53,29 @@ get started.
    docker plugin install --grant-all-permissions vieux/sshfs
    ```
 
+   On Windows:
+  
+   a. Install and run [Windows Subsystem For Linux (WSL)](https://www.microsoft.com/store/productId/9P9TQF7MRM4R)
+   b. On your Linux Subsystem, add the following to `/etc/wsl.conf` (If the file does not exist, create it)
+   ```
+   [boot]
+   systemd=true
+   ```
+   c. Repeat the steps from the previous **On Linux** section
+   d. To run Specify, port 80 will need to be open on your computer. By default windows already has a service listening to port 80. (You can check which services are listening on which ports with `netstat -aon | findstr <port>`)
+   As the Internet Information Services feature listens on port 80, there are two options
+   - Disable Windows Internet Information Services
+     - In the Start Menu, search for "features"
+     - In the Windows Features window, find and uncheck "Internet Information Services"
+     - Click `OK`
+
+   - Change the port of the default home page 
+     - With `Internet Information Services` enabled, search for `Internet Information Services Manager` in the start menu
+     - Under the `Actions` toolbar (located on the right), click on `View Sites`
+     - Click on "Default Web Site". Under the `Actions` toolbar, click on "Bindings..." under `Edit Site`
+     - Change the port of `http` to an unused port on your computer (If you need a port, 3200 is available by default)
+
+
 2. Checkout the repository (assuming git is installed)
    ```zsh
    git clone https://github.com/specify/specify7/
