@@ -741,6 +741,8 @@ Can only be used with tables that can have associated attachments.
 
 If attachment server is not configured, the plugin would be disabled.
 
+Can be displayed in a `Attachment` table or a table related to attachments (e.g, `CollectionObjectAttachment`)
+
 ### HostTaxonPlugin
 
 Displays a Query Combo Box for linking to a different collection.
