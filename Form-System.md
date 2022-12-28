@@ -672,9 +672,13 @@ Attributes:
 
     The name of the field to use to store the date precision setting.
 
-  - `defaultPrecision` ('year' | 'month-year' | 'full', optional)
+  - `defaultPrecision` ('year' | 'month-year' | 'full', optional, default: 'full')
 
     Default precision to use.
+
+  - `canChangePrecision` (true | false, optional, default: false for read-only fields and when in form table; otherwise true)
+
+    Whether to display the precision picker next to the field
 
 ### CollectionRelOneToManyPlugin
 
