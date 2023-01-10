@@ -195,7 +195,7 @@ Attributes:
 
   The name of the icon or its file name that will be displayed in the separator
 
-  [List of possible icons](https://github.com/specify/specify6/tree/master/src/edu/ku/brc/specify/images).
+  [Any icon defined in an `icons_*.xml` file in the Specify 6 config directory can be used.](https://github.com/specify/specify6/blob/master/config/icons.xml).
 
 - `forClass` (table name, optional, case-insensitive)
 
