@@ -193,7 +193,7 @@ Attributes:
 
 - `icon` (string, optional)
 
-  The name of the icon that will be displayed in the separator
+  The name of the icon or its file name that will be displayed in the separator
 
   [List of possible icons](https://github.com/specify/specify6/tree/master/src/edu/ku/brc/specify/images).
 
