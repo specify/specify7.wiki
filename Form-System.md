@@ -506,7 +506,7 @@ Attributes:
 
     Specifies the maximum number a field can be set to.
 
- - `minLength` (positive integer, optional)
+  - `minLength` (positive integer, optional)
 
     Specifies the minimum length a text field can be set to.
 
