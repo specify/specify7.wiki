@@ -506,6 +506,14 @@ Attributes:
 
     Specifies the maximum number a field can be set to.
 
+ - `minLength` (positive integer, optional)
+
+    Specifies the minimum length a text field can be set to.
+
+  - `maxLength` (positive integer, optional)
+
+    Specifies the maximum  length a text field can be set to.
+
   - `step` (positive floating-point number, optional)
 
     If the field is not a numeric field, this attribute is ignored.
