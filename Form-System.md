@@ -347,7 +347,7 @@ You can specify multiple `<rows>` tags. In such case a condition attribute can b
 Specify will use the first matching `<rows>` tag. If none match, it will use the first one.
 
 ```xml
-<cell type="panel" coldef="100px,2px,76px" colSpan="6">
+<cell type="panel" coldef="100px,2px,76px" colspan="6">
   <rows>
     <!-- This view definition will be displayed in Specify 6, or if all other conditions don't match -->
     <row>
