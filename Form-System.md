@@ -373,9 +373,11 @@ Specify will use the first matching `<rows>` tag. If none match, it will use the
 
 A real-world use case is the `Agent Identifier` table, where you could display a different web link based on the `Identifier Type` field.
 
+Additionally, you could use conditional rendering to display warning messages or descriptions on the form only when certain conditions are met.
+
 Don't forget that Panel cells can be nested, which allows for defining multiple conditions (i.e, Displaying some field only if `isCurrent=true` and `text1=Some Special Value` on a Determination form).
 
-There is also a special value "always" (`condition="always"`), which is always true. A use case for this is to render different form definition between Specify 6 and Specify 7 (since Specify 6 only renders the first `<rows>`):
+There is also a special "always" value (`condition="always"`), which is always true. A use case for this is to render different form definition between Specify 6 and Specify 7 (since Specify 6 only renders the first `<rows>`):
 
 ```xml
 <cell type="panel">
