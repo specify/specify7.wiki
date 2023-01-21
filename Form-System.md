@@ -380,7 +380,7 @@ Don't forget that Panel cells can be nested, which allows for defining multiple 
 There is also a special "always" value (`condition="always"`), which is always true. A use case for this is to render different form definition between Specify 6 and Specify 7 (since Specify 6 only renders the first `<rows>`):
 
 ```xml
-<cell type="panel">
+<cell type="panel" coldef="100px">
   <rows>
     <row>
       <cell type="label" label="This will be displayed in Specify 6" />
