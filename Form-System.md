@@ -362,8 +362,8 @@ Specify will use the first matching `<rows>` tag. If none match, it will use the
     </row>
   </rows>
   <!-- Condition can be in a related table. Aggregator and formatter are called automatically when necessary -->
-  <!-- Can also override the column definition using the colDef attribute -->
-  <rows condition="accession.accessionNumber=1111-11-11" colDef="13px,14px,15px">
+  <!-- Can also override the column definition using the coldef attribute -->
+  <rows condition="accession.accessionNumber=1111-11-11" coldef="13px,14px,15px">
     <row>
       <cell type="label" label="Accession Number is 1111-11-11!" />
     </row>
