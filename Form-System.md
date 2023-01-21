@@ -340,6 +340,43 @@ Example:
 </cell>
 ```
 
+#### Conditional Rendering
+
+You can specify multiple `<rows>` tags. In such case a condition attribute can be added to `<rows>` to help Specify decide which view definition to use. The condition attribute is in a format `fieldName=fieldValue`.
+
+Specify will use the first matching `<rows>` tag. If none match, it will use the first one.
+
+Advanced example:
+
+```xml
+<cell type="panel" coldef="100px,2px,76px" colSpan="6">
+  <rows>
+    <!-- This view definition will be displayed in Specify 6, or if all other conditions don't match -->
+    <row>
+      <cell type="label" labelfor="fieldNumber"/>
+      <cell type="field" id="fieldNumber" name="fieldNumber" uitype="text" readonly="true"/>
+    </row>
+  </rows>
+  <!-- Can specify a condition under which a view definition should be displayed -->
+  <rows condition="fieldNumber=2">
+    <row>
+      <cell type="label" label="Field Number is 2!" />
+    </row>
+  </rows>
+  <!-- Condition can be in a related table. Aggregator and formatter are called automatically when necessary -->
+  <!-- Can also override the column definition using the colDef attribute -->
+  <rows condition="accession.accessionNumber=1111-11-11" colDef="13px,14px,15px">
+    <row>
+      <cell type="label" label="Accession Number is 1111-11-11!" />
+    </row>
+  </rows>
+</cell>
+```
+
+A real-world use case is the `Agent Identifier` table, where you could display a different web link based on the `Identifier Type` field.
+
+Don't forget that Panel cells can be nested, which allows for defining multiple conditions (i.e, Displaying some field only if `isCurrent=true` and `text1=Some Special Value` on a Determination form)
+
 ### Command
 
 A button that would do a certain command on the form it is placed on.
