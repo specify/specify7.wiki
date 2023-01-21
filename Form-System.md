@@ -346,8 +346,6 @@ You can specify multiple `<rows>` tags. In such case a condition attribute can b
 
 Specify will use the first matching `<rows>` tag. If none match, it will use the first one.
 
-Advanced example:
-
 ```xml
 <cell type="panel" coldef="100px,2px,76px" colSpan="6">
   <rows>
@@ -357,7 +355,7 @@ Advanced example:
       <cell type="field" id="fieldNumber" name="fieldNumber" uitype="text" readonly="true"/>
     </row>
   </rows>
-  <!-- Can specify a condition under which a view definition should be displayed -->
+  <!-- This definition will only be displayed if fieldNumber is 2 -->
   <rows condition="fieldNumber=2">
     <row>
       <cell type="label" label="Field Number is 2!" />
@@ -375,7 +373,24 @@ Advanced example:
 
 A real-world use case is the `Agent Identifier` table, where you could display a different web link based on the `Identifier Type` field.
 
-Don't forget that Panel cells can be nested, which allows for defining multiple conditions (i.e, Displaying some field only if `isCurrent=true` and `text1=Some Special Value` on a Determination form)
+Don't forget that Panel cells can be nested, which allows for defining multiple conditions (i.e, Displaying some field only if `isCurrent=true` and `text1=Some Special Value` on a Determination form).
+
+There is also a special value "always" (`condition="always"`), which is always true. A use case for this is to render different form definition between Specify 6 and Specify 7 (since Specify 6 only renders the first `<rows>`):
+
+```xml
+<cell type="panel">
+  <rows>
+    <row>
+      <cell type="label" label="This will be displayed in Specify 6" />
+    </row>
+  </rows>
+  <rows condition="always">
+    <row>
+      <cell type="label" label="This will be displayed in Specify 7" />
+    </row>
+  </rows>
+</cell>
+```
 
 ### Command
 
