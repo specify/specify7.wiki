@@ -143,7 +143,7 @@ typing `docker compose down` in a separate terminal window.
 
 ## Changing the database
 
-1. Put the database dump into `./seed_database`
+1. Put the database dump into `./seed-database`. [More information](https://github.com/specify/specify7/blob/production/seed-database/README.md)
 2. SSH into the MariaDB container. You can do so by pressing the `>_` button next to the container name in Docker Dashboard, or by executing the following command in the terminal:
 
    ```sh
