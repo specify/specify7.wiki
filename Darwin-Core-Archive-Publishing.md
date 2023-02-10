@@ -13,6 +13,8 @@ resource: the
 the [Dataset metadata resource](#dataset-metadata-resource), and
 the [Export feed resource](#export-feed-resource).
 
+### [User Documentation](https://discourse.specifysoftware.org/t/dwca-data-exporting-in-specify-7/568)
+
 ## Table of Contents
 
 1. [Darwin Core Archive Publishing in Specify 7](#darwin-core-archive-publishing-in-specify-7)
