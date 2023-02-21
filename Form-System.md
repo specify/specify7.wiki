@@ -793,7 +793,7 @@ Attributes:
     The name of the web link to use. If omitted, the weblink that is assigned to
     this field in the Schema Configurator would be used.
 
-  - `icon` (string, optional, default: 'WebLink')
+  - `icon` (string, optional, default: 'WebLink', URL (equal signs(=) and semi-columns(;) are not supported))
 
     The name of the icon to use.
 
