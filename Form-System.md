@@ -238,7 +238,7 @@ Attributes:
     Whether SubView is displayed as a button on the form. Pressing the button
     opens the SubView in a dialog window.
 
-  - `icon` (string, optional)
+  - `icon` (string, optional, URL (equal signs(=) and semi-columns(;) are not supported))
 
     The name of the icon to display in the button if SubView is displayed as a
     button. If omitted, the default icon for the related table is used.
