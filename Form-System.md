@@ -191,7 +191,7 @@ Attributes:
   A separator may optionally contain a text label that would be printed right
   above the separator.
 
-- `icon` (string, optional)
+- `icon` (string, optional, URL (equal signs(=) and semi-columns(;) are not supported)
 
   The name of the icon or its file name that will be displayed in the separator
 
