@@ -191,11 +191,14 @@ Attributes:
   A separator may optionally contain a text label that would be printed right
   above the separator.
 
-- `icon` (string, optional, URL (equal signs(=) and semi-columns(;) are not supported))
+- `icon` (string, optional)
 
-  The name of the icon or its file name that will be displayed in the separator
+  The name of the icon or its file name that will be displayed in the separator.
 
   [Any icon defined in an `icons_*.xml` file in the Specify 6 config directory can be used.](https://github.com/specify/specify6/blob/master/config/icons.xml).
+
+  OR, you can specify a URL to an image that would be used as an icon.
+  Make sure the URL does not include `=` or `;` as that would confuse the form parsing.
 
 - `forClass` (table name, optional, case-insensitive)
 
@@ -238,12 +241,16 @@ Attributes:
     Whether SubView is displayed as a button on the form. Pressing the button
     opens the SubView in a dialog window.
 
-  - `icon` (string, optional, URL (equal signs(=) and semi-columns(;) are not supported))
+  - `icon` (string, optional)
 
     The name of the icon to display in the button if SubView is displayed as a
     button. If omitted, the default icon for the related table is used.
 
-    [List of possible icons](https://github.com/specify/specify6/tree/master/src/edu/ku/brc/specify/images).
+    [Any icon defined in an `icons_*.xml` file in the Specify 6 config directory can be used.] 
+    (https://github.com/specify/specify6/blob/master/config/icons.xml).
+
+    OR, you can specify a URL to an image that would be used as an icon.
+    Make sure the URL does not include `=` or `;` as that would confuse the form parsing.
 
   - `sortField` (string, optional, case-insensitive)
 
@@ -793,11 +800,15 @@ Attributes:
     The name of the web link to use. If omitted, the weblink that is assigned to
     this field in the Schema Configurator would be used.
 
-  - `icon` (string, optional, default: 'WebLink', URL (equal signs(=) and semi-columns(;) are not supported))
+  - `icon` (string, optional, default: 'WebLink')
 
     The name of the icon to use.
 
-    [List of possible icons](https://github.com/specify/specify6/tree/master/src/edu/ku/brc/specify/images).
+    [Any icon defined in an `icons_*.xml` file in the Specify 6 config directory can be used.] 
+    (https://github.com/specify/specify6/blob/master/config/icons.xml).
+
+    OR, you can specify a URL to an image that would be used as an icon.
+    Make sure the URL does not include `=` or `;` as that would confuse the form parsing.
 
 ### AttachmentPlugin
 
