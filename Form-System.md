@@ -641,6 +641,10 @@ Attributes:
     resource file) to use for doing search in the search dialog. While optional,
     many of the Query Combo Box features depend on this attribute.
 
+  - `searchView` (string, optional, default: `TableNameSearch`, where "TableName" is the name of the table query combo box is searching on)
+
+    Name of the view to use for the Search Dialog. 
+
 ### Spinner
 
 A synonym for `Text` for compatibility reasons.
