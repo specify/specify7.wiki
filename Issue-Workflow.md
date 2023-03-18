@@ -88,7 +88,7 @@ Once a month, `production` branch undergoes general testing, at which point it i
 
 Users should always update to the latest tagged version. If there is a bug on the tagged version and, after being reported, it gets fixed on the `production` branch, the user should update to the `edge` DockerHub tag
 
-## Milesontes
+## Milestones
 
 After an issue is fully fixed and tested, it needs to be added to an appropriate milestone.
 The milestone corresponds to a Specify 7 version that this issue fix would be included in.
