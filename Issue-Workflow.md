@@ -46,13 +46,11 @@ Newly assigned issues automatically appear in the `Unsorted` column of the proje
 Go over all the issues that have a `pri:unknown` label:
 [https://github.com/specify/specify7/issues?q=is%3Aissue+is%3Aopen+label%3Apri%3Aunknown](https://github.com/specify/specify7/issues?q=is%3Aissue+is%3Aopen+label%3Apri%3Aunknown)
 
-**[Leadership]** These issues should be assigned to projects, if they are not assigned yet, and moved into the `To Do` column in each project. Additionally, `pri:unknown` label should be removed and some other priority level must be set (`pri:low`, `pri:normal`, `pri:high`)
+**[Leadership]** These issues should be assigned to projects, if they are not assigned yet, and moved into the `To Do` column in each project. Additionally, it should be added to either [Front-End Backlog](https://github.com/orgs/specify/projects/5) or [Back-End Backlog](https://github.com/orgs/specify/projects/9) projects. Then `Priority` and `Size` values should be filled out
 
-**[Developers]** Developers must go over all `pri:high` issues as soon as they come up. After that, `pri:normal` and `pri:low` issues should be tackled. If small issues come up during the week, they can be fixed without consulting the Leadership team.
+**[Developers]** Developers must go over all Urgent and High priority issues in the backlog projects and prioritize fixing them. If small issues come up during the week, they can be fixed without consulting the Leadership team.
 
 ## Fixing
-
-**[Developers]** While the issue is in the process of being fixed, it is moved from the `To Do` to the `In progress` column.
 
 **[Developers]** It is recommended that each issue is fixed on a separate branch and that a draft pull request is opened for each issue that reaches this stage (don't forget to link the pull request to an issue).
 
@@ -60,9 +58,9 @@ Go over all the issues that have a `pri:unknown` label:
 
 ## Testing
 
-**[Developers]** After the issue is fixed, it is moved from the `In progress` to `Ready on branch` column.
+**[Developers]** After the issue is fixed, it is moved into the `Ready on branch` column (or `Testing` depending on the project).
 
-**[Developers]** The draft pull request is converted into a regular pull request. Developers are responsible for rebasing the feature branch of `next` before it gets tested.
+**[Developers]** The draft pull request is converted into a regular pull request. Developers are responsible for rebasing the feature branch of `production` before it gets tested.
 
 **[Developers and/or UX Team]** Pull requests must be assigned to at least one member from the Dev Testing and UX Testing team, if applicable (it depends on the nature of the code changes).
 
