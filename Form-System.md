@@ -162,7 +162,7 @@ A text label for another cell
 
 Attributes:
 
-- `labelForCellId` (string, optional)
+- `labelFor` (string, optional)
 
   ID of the cell this label describes. While optional, this attribute is highly
   encouraged for accessibility and usability reasons.
@@ -215,7 +215,7 @@ make the SubView span the whole length of the form.
 
 Attributes:
 
-- `fieldName` (string, required)
+- `name` (string, required)
 
   The name of the relationship field from the current table to the table that
   the SubView would be representing
@@ -442,7 +442,7 @@ The most commonly used cell type. Represents a single data model field.
 
 Attributes:
 
-- `fieldName` (string, optional, case-insensitive)
+- `name` (string, optional, case-insensitive)
 
   The name of the database field that this field represents. This attribute is
   required for all field types, except for Plugins (some plugins overwrite field
@@ -458,6 +458,12 @@ Attributes:
   If true, the field is marked as required. Note, the field may also be required
   if it is marked as required in the Schema Config on Specify Data model.
 
+- `readOnly` ('true' | 'false', optional)
+
+  Whether a field is read-only. Read-only fields are not editable. Note, that
+  the field may also be marked as read-only in the Schema Configuration or
+  Specify Data Model.
+
 - `uiType` (see possible values below, string, required, case-insensitive)
 
   Determines how the field would be rendered on the form. See the list of
@@ -467,14 +473,6 @@ Attributes:
 
 Field type is specified in the `uiType` attribute (case-insensitive) on a
 `<cell>` that has `type="field"`.
-
-Common field attributes:
-
-- `readOnly` ('true' | 'false', optional)
-
-  Whether a field is read-only. Read-only fields are not editable. Note, that
-  the field may also be marked as read-only in the Schema Configuration or
-  Specify Data Model.
 
 Possible field types:
 
@@ -667,11 +665,15 @@ Definition for one of the plugins supported by the form system.
 
 Attributes:
 
-- `name` (one of the types described below, string, required, case-insensitive)
+- initialize (string, optional)
 
-  The type of the plugin. Some plugins may require additional attributes.
+  An encoded list of one or multiple of the following attributes:
 
-  Plugin types are described below.
+  - `name` (one of the types described below, string, required, case-insensitive)
+
+    The type of the plugin. Some plugins may require additional attributes.
+
+    Plugin types are described below.
 
 ## Plugin types
 
