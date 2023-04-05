@@ -188,6 +188,12 @@ typing `docker compose down` in a separate terminal window.
 
 After this, refresh the "Specify 7" window in your browser and log in again if prompted.
 
+A note of caution:
+
+Make sure there is at most one file with the `.sql` extension in your seed-database directory at any given point. If you need to store multiple databases there just in case, than rename the files to not end with `.sql` (i.e, change extension to be `.sql_`)
+
+This is because every time docker starts up, it will execute all of those SQL files. If you have more than one, they will conflict and may lead to unexpected circumstances
+
 ## Connecting to database from outside the container
 
 1. Open `./docker-compose.yml`
