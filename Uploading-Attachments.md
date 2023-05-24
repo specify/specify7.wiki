@@ -108,5 +108,5 @@ POSTing this JSON to `/api/specify/collectionobject/` will create a new collecti
 ## Attachments to existing resources:
 
 
-If the attachments need to be created for an existing resource, fetch that resource first using the '/api/specify/{table}/{id}' endpoint
+If the attachments need to be created for an existing resource, fetch that resource first using the `/api/specify/{table}/{id}` endpoint
 and then append new attachments (after step 1) to the `{table}attachments` list, and then PUT this resource
