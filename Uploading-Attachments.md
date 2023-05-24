@@ -2,7 +2,8 @@
 
 The below steps are followed to upload attachments. It is assumed that direct attachments are being created for a resource. So, attachments for a new collection object are being created. At the end, the additionally steps required to create an attachment for an existing resource are mentioned.
 
-## Step 1 - Getting asset specifics from the backend </br>
+## Step 1 - Getting asset specifics from the backend
+
 
 Before a file is uploaded to the asset server, specify generated `token` 
 and `attachmentlocation` that defines specs of the upload to the asset server are need.
@@ -10,7 +11,8 @@ To generate this, use the `attachment_gw/get_upload_params/` endpoint which
 takes in the filename as a query parameter and returns the `token` and 
 `attachmentlocation`.
 
-## Step 2 - Uploading file to the asset server </br>
+## Step 2 - Uploading file to the asset server
+
 
 Next, the file is uploaded to the asset server as formData. To do so, formData
 instance needs to be created with the following specs:
@@ -25,7 +27,8 @@ coll: the collection for attachment
 ```
 The formData when posted to the asset server will upload the file.
 
-## Step 3 - Making an attachment resource. </br>
+## Step 3 - Making an attachment resource.
+
 
 Define a new attachment resource using the following JSON object:
 ```
@@ -42,7 +45,8 @@ Define a new attachment resource using the following JSON object:
 }
 ```
 
-## Step 4 - Post request for collection object </br>
+## Step 4 - Post request for collection object
+
 
 Make a post request for collection object with `collectionobjectattachments` as
 an array of attachments JSON defined previously. For example, if a new collection object
@@ -98,9 +102,11 @@ will look like:
     "collectionobjectcitations": []
 }
 ```
-POSTing this JSON to `/api/specify/collectionobject/` will create a new collection object with three new attachments. </br>
+POSTing this JSON to `/api/specify/collectionobject/` will create a new collection object with three new attachments.
 
-Attachments to existing resources: </br>
+
+## Attachments to existing resources:
+
 
 If the attachments need to be created for an existing resource, fetch that resource first using the '/api/specify/{table}/{id}' endpoint
 and then append new attachments (after step 1) to the `{table}attachments` list, and then PUT this resource
