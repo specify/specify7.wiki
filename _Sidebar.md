@@ -6,6 +6,7 @@
   * For Techinal support staff
     * [Darwin Core Archive Publishing](./Darwin-Core-Archive-Publishing)
     * [API Documentation Demo](./API-Documentation-Demo)
+    * [Uploading Attachments](./Uploading-Attachments)
     * [Adding Custom Tile Servers](./Adding-Custom-Tile-Servers)
     * [Customizing the splash screen](./Customizing-the-splash-screen)
     * [Setting default user preferences](./Setting-default-user-preferences)
