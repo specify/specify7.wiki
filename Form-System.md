@@ -245,6 +245,11 @@ Attributes:
     Whether SubView is displayed as a button on the form. Pressing the button
     opens the SubView in a dialog window.
 
+  - `collapse` ('true' | 'false', optional, default: 'false')
+
+    Whether SubView is collapsed or not on the form. Pressing the arrow next to the header of 
+    the SubView will collapse or uncollapse it.
+
   - `icon` (string, optional)
 
     The name of the icon to display in the button if SubView is displayed as a
