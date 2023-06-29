@@ -633,6 +633,18 @@ Attributes:
 
     Whether Query Combo Box allows to clone a resource (i.e., make a copy).
 
+  - `newBtn` ('true' | 'false', optional, default: 'true')
+
+    Whether Query Combo Box allows to add a new resource or not.
+
+  - `editBtn` ('true' | 'false', optional, default: 'true')
+
+    Whether Query Combo Box allows to edit the present resource.
+
+  - `searchBtn` ('true' | 'false', optional, default: 'true')
+
+    Whether Query Combo Box allows to have a query action button to open the query builder.
+
   - `name` (string, optional)
 
     Name of the TypeSearch definition (specified in the `TypeSearches` app
