@@ -146,6 +146,10 @@ Attributes:
 
     Alignment of content in the cell
 
+  - `verticalAlign` ('start' | 'end' | 'center' | 'stretch', default: 'stretch'(for subview) 'center' (for the rest))
+
+    Vertical alignment of the cell
+
 - `type` (one of multiple - see options below, required)
 
   Described the type of the cell. Allowed cell types are described in the
