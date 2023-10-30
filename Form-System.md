@@ -858,6 +858,10 @@ An embedded paleo location map (powered by
 
 Can only be used on the Locality, Collection Object or Collecting Event forms.
 
+## Shortcuts
+
+- Warnings : to display the warning panel at the bottom of the editor press Ctrl-Shift-m (Cmd-Shift-m on macOS).
+
 ## Example
 
 Example view definition for Collection Object form:
