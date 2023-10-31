@@ -25,6 +25,149 @@ open the User Tools menu. Then, select "Resources" from the list and then "View
 Sets" in the subsequent dialog. Then, select the appropriate view definition
 file from the sidebar (click on any header to expand it)
 
+## Foundational Elements: `<view>` and `<viewdef>`
+There are two fundamental elements to a form definition. The first section of the form definition is a section of `<view>` blocks, contained within a `<views>` tag.
+
+### `<view>` Section
+
+For example, here is the default `<view>` for the Collection Object table in the default Botany form definition.
+
+```xml
+<view name="CollectionObject"
+    class="edu.ku.brc.specify.datamodel.CollectionObject"
+    busrules="edu.ku.brc.specify.datamodel.busrules.CollectionObjectBusRules"
+    isinternal="false"
+    resourcelabels="false"
+    >
+    <desc><![CDATA[The Collection Object form.]]></desc>
+    <altviews>
+        <altview name="Collection Object View" viewdef="Collection Object" mode="view"/>
+        <altview name="Collection Object Edit" viewdef="Collection Object" mode="edit" default="true"/>
+    </altviews>
+</view>
+```
+
+Within this view, the main thing to draw attention to is the `viewdef=` reference within the `<altview>` section.
+
+Attributes of the `<view>` tag:
+-  `name`: Sets the name of the view as "CollectionObject".
+-  `class`: Specifies the Java class associated with this view as "edu.ku.brc.specify.datamodel.CollectionObject"
+-  `busrules`: Specifies the associated business rules class as "edu.ku.brc.specify.datamodel.busrules.CollectionObjectBusRules".
+-  `isinternal`: Indicates whether the view is internal or not, with a value of "false".
+-  `resourcelabels`: Specifies whether resource labels are enabled for this view, with a value of "false".
+
+The `<desc>` tag contains a brief description of the view, which is "The Collection Object form."
+
+The `<altviews>` tag specifies alternative views for the view.
+Attributes of the `<altview>` tags within `<altviews>`:
+-  `name`: Sets the names of the alternative views.
+-  `viewdef`: Specifies the base view for the alternative views, which is "Collection Object".
+-  `mode`: Indicates the mode of the view, such as "view" or "edit". (This is only used by Specify 6)
+-  `default`: Specifies whether the alternative view is the default view, with a value of "true" for the "Collection Object Edit" view.
+
+### `<viewdef>` Section
+
+For example, here is an abbreviated default `<viewdef>` for the Collection Object table in the default Botany form definition.
+
+```xml
+<viewdef
+    type="form"
+    name="Collection Object"
+    class="edu.ku.brc.specify.datamodel.CollectionObject"
+    gettable="edu.ku.brc.af.ui.forms.DataGetterForObj"
+    settable="edu.ku.brc.af.ui.forms.DataSetterForObj">
+    <desc><![CDATA[The Collection Object form.]]></desc>
+    <enableRules/>
+    
+    <columnDef>100px,2px,195px,5px,96px,2px,50px,10px,150px,5px,94px,2px,176px,15px,p:g</columnDef>
+    <columnDef os="lnx">115px,2px,195px,5px,125px,2px,60px,10px,140px,5px,125px,2px,181px,15px,p:g</columnDef>
+    <columnDef os="mac">130px,2px,215px,5px,128px,2px,105px,10px,145px,5px,138px,2px,195px,15px,p:g</columnDef>
+    <columnDef os="exp">p,2px,min(p;250px),5px:g,p,2px,p:g(2),10px,p:g(2),5px:g,p,2px,p:g,p,p:g</columnDef>
+    <rowDef auto="true" cell="p" sep="2px"/>
+
+    <rows>
+        <row>
+            <cell type="label" labelfor="1"/>
+            <cell type="field" id="1" name="catalogNumber" uitype="formattedtext"/>
+            <cell type="label" labelfor="3"/>
+            <cell type="field" id="3" name="accession" uitype="querycbx" initialize="name=AccessionCO;title=AccessionCO" isrequired="false" colspan="3"/>
+            <cell type="label" labelfor="14"/>
+            <cell type="field" id="14" name="altCatalogNumber" uitype="text"/>
+        </row>
+        <row>
+            <cell type="label" labelfor="4"/>
+            <cell type="field" id="4" name="cataloger" uitype="querycbx" initialize="name=Agent;title=Catalog Agent" isrequired="true"/>
+            <cell type="label" labelfor="5"/>
+            <cell type="field" id="5" uitype="plugin" name="this" initialize="name=PartialDateUI;df=catalogedDate;tp=catalogedDatePrecision" uifieldformatter="Date" colspan="3"/>
+            <cell type="label" labelfor="2"/>
+            <cell type="field" id="2" name="projectNumber" uitype="text"/>
+        </row>
+        <row>
+            <cell type="subview" viewname="Determination" id="6" name="determinations" colspan="14" rows="5"/>
+        </row>
+        <row>
+            <cell type="subview" viewname="CollectingEventSub" id="21" label="Collection Information" name="collectingEvent" colspan="14" rows="5"/>
+        </row>
+        <row>
+            <cell type="subview" viewname="Preparation" id="8" name="preparations" defaulttype="table" colspan="14" rows="3"/>
+        </row>
+        <row>
+            <cell type="separator" label="Attributes" colspan="14"/>
+        </row>
+    </rows>
+</viewdef>
+```
+
+-  The root element is `<viewdef>`, and it has the following attributes:
+	- `type`: Specifies the type of the view as "form."
+	- `name`: Defines the name of the form as "Collection Object."
+	- `class`: Specifies the Java class associated with this form.
+	- `gettable`: Specifies the Java class responsible for retrieving data for the form.
+	- `settable`: Specifies the Java class responsible for setting data in the form.
+
+## Configure a `<definition>`
+
+To establish an alternative "grid" or (`table` in the XML) (a compact way to see and edit multiple records at once) you can configure a second `<viewdef>` to determine what the columns will display in grid view.
+
+Every table that can be displayed in a grid should have an `<altview>` pointing to a `<viewdef>` where the name is `<Table Name> Table View` and `<Table Name> Table Edit`. This `<viewdef>` will be used when the form is displayed in grid view instead of using the `<Table Name> View` and `<Table Name> Edit`.
+
+> **Note:** This expectation is due to the Specify 6 application expecting a form definition for both edit and view modes. Specify 7 only uses the edit `<viewdef>`, but the `mode="view"` definitions are preserved to ensure cross-compatibility.
+
+For example, here is the relevant Preparation `<view>`:
+
+```xml
+<views>
+  <view name="Preparation"
+        class="edu.ku.brc.specify.datamodel.Preparation"
+        busrules="edu.ku.brc.specify.datamodel.busrules.PreparationBusRules"
+         resourcelabels="false">
+      <desc><![CDATA[Subform within the Preparation form.]]></desc>
+      <altviews>
+          <altview name="Preparation Table View" viewdef="Preparation Table" mode="view"/>
+          <altview name="Preparation Table Edit" viewdef="Preparation Table" mode="edit"/>
+          <altview name="Preparation View" viewdef="Preparation" mode="view"/>
+          <altview name="Preparation Edit" viewdef="Preparation" mode="edit" default="true"/>
+      </altviews>
+  </view>
+</views>
+```
+
+Now you will need to modify the associated `<viewdef>` to point to a different `<viewdef>` using the `<definition>` tag. By default, the definition used will be the regular `<viewdef>` for the table with no other information.
+
+```xml
+<viewdef
+    type="formtable"
+    name="Preparation Table"
+    class="edu.ku.brc.specify.datamodel.Preparation"
+    gettable="edu.ku.brc.af.ui.forms.DataGetterForObj"
+    settable="edu.ku.brc.af.ui.forms.DataSetterForObj">
+    <desc><![CDATA[Preparation subform table for Collection Object form.]]></desc>
+    <definition>Preparation</definition>
+</viewdef>
+```
+
+If you configure this `<definition>` to contain the name of another `<viewdef>`, it will use the fields defined in that `<viewdef>` instead of the ones in the default form definition. [Instructions are available here.](https://discourse.specifysoftware.org/t/edit-the-form-grid-to-display-different-fields-than-the-subform/435)
+
 ## Column Definition
 
 In that file, scroll down to the `<viewdef>` tag. It would have several
