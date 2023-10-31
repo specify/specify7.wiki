@@ -1,3 +1,4 @@
+
 Specify 7 form system is largely compatible with Specify 6. It offers lots of
 flexibility for the placement of fields on the form, enabling plugins and adding
 subforms/grids. Below is a general overview of how the form definition system
@@ -17,7 +18,7 @@ open the User Tools menu. Then, select "Data Model" under "Developer Tools". The
 data model viewer shows data model version that is currently used by your
 database. Alternatively, you can use the data model viewer from our demo server:
 [https://sp7demofish.specifycloud.org/specify/datamodel/](https://sp7demofish.specifycloud.org/specify/datamodel/)
-(username and password are sp7demofish.
+(username and password are `sp7demofish`).
 
 Forms can be edited using the embedded resource editor or using an external XML
 editor. To access form definitions for your database, click on your user name to
@@ -26,7 +27,12 @@ Sets" in the subsequent dialog. Then, select the appropriate view definition
 file from the sidebar (click on any header to expand it)
 
 ## Foundational Elements: `<view>` and `<viewdef>`
-There are two fundamental elements to a form definition. The first section of the form definition is a section of `<view>` blocks, contained within a `<views>` tag.
+There are two fundamental elements to a form definition.
+
+The first half of a form definition is a section of `<view>` blocks, contained within a `<views>` tag. The `<view>` elements point to the `<viewdef>` elements and are required so that Specify knows which view definitions it needs to use for a given table.
+
+The second half of a form definition is a section of `<viewdef>` blocks, contained within a `<viewdefs>` tag. 
+The `<viewdef>` elements define the column definitions, fields, and appearance of the forms in Specify.
 
 ### `<view>` Section
 
@@ -118,12 +124,14 @@ For example, here is an abbreviated default `<viewdef>` for the Collection Objec
 </viewdef>
 ```
 
--  The root element is `<viewdef>`, and it has the following attributes:
-	- `type`: Specifies the type of the view as "form."
-	- `name`: Defines the name of the form as "Collection Object."
-	- `class`: Specifies the Java class associated with this form.
-	- `gettable`: Specifies the Java class responsible for retrieving data for the form.
-	- `settable`: Specifies the Java class responsible for setting data in the form.
+The root element is `<viewdef>`, and it has the following attributes:
+- `type`: Specifies the type of the view as "form."
+- `name`: Defines the name of the form as "Collection Object."
+- `class`: Specifies the Java class associated with this form.
+- `gettable`: Specifies the Java class responsible for retrieving data for the form.
+- `settable`: Specifies the Java class responsible for setting data in the form.
+
+Next is the `<columnDef>` section that defines the widths of the columns for the form. This and the other components of this definition are explained in great detail below.
 
 ## Configure a `<definition>`
 
