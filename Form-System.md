@@ -139,7 +139,7 @@ To establish an alternative "grid" or (`table` in the XML) (a compact way to see
 
 Every table that can be displayed in a grid should have an `<altview>` pointing to a `<viewdef>` where the name is `<Table Name> Table View` and `<Table Name> Table Edit`. This `<viewdef>` will be used when the form is displayed in grid view instead of using the `<Table Name> View` and `<Table Name> Edit`.
 
-> **Note:** This expectation is due to the Specify 6 application expecting a form definition for both edit and view modes. Specify 7 only uses the edit `<viewdef>`, but the `mode="view"` definitions are preserved to ensure cross-compatibility.
+> **Note:** This expectation is due to the Specify 6 application expecting a form definition for both edit and view modes. Specify 7 only uses the edit `<altview>`, but the `mode="view"` definitions are preserved to ensure cross-compatibility.
 
 For example, here is the relevant Preparation `<view>`:
 
