@@ -793,6 +793,10 @@ Attributes:
 
     Whether Query Combo Box allows to clone a resource (i.e., make a copy).
 
+  - `viewBtn` ('true' | 'false', optional, default: 'false')
+
+    Whether Query Combo Box allows to open a resource in a read-only mode.
+
   - `newBtn` ('true' | 'false', optional, default: 'true')
 
     Whether Query Combo Box allows to add a new resource or not.
