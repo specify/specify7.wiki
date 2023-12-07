@@ -509,6 +509,8 @@ Example:
 
 #### Conditional Rendering
 
+> This will be available in the 7.9.4 update. It is not yet released.
+
 You can specify multiple `<rows>` tags. In such case a condition attribute can be added to `<rows>` to help Specify decide which view definition to use. The condition attribute is in a format `fieldName=fieldValue`.
 
 Specify will use the first matching `<rows>` tag. If none match, it will use the first one.
