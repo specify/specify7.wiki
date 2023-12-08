@@ -237,14 +237,14 @@ For example:
 
 ```zsh
 # Create a context
-docker context create maxxxxxdlp-pc --default-stack-orchestrator=swarm --docker "host=tcp://192.168.50.165:2375" --description "Home Ubuntu PC"
+docker context create maxpatiiuk-pc --default-stack-orchestrator=swarm --docker "host=tcp://192.168.50.165:2375" --description "Home Ubuntu PC"
 ```
 
-Then, you can define default context like `docker context use maxxxxxdlp-pc`
+Then, you can define default context like `docker context use maxpatiiuk-pc`
 or define an alias and prepend it to your commands:
 
 ```zsh
-alias dd="DOCKER_CONTEXT=maxxxxxdlp-pc "
+alias dd="DOCKER_CONTEXT=maxpatiiuk-pc "
 dd docker container ls
 ```
 
