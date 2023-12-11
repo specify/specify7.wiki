@@ -41,13 +41,13 @@ we received public keys.
 On Linux and Mac, the tunnel is opened with the following command:
 
 ```
-ssh -N -L3307:3.212.178.43:3306 [SSH user]@[your specify cloud domain]
+ssh -N -L3307:172.31.96.36:3306 [SSH user]@[your specify cloud domain]
 ```
 
 For example,
 
 ```
-ssh -N -L3307:3.212.178.43:3306 demo@demo.specifycloud.org
+ssh -N -L3307:172.31.96.36:3306 demo@demo.specifycloud.org
 ```
 
 If the public key was setup correctly you will not be prompted for a
@@ -61,13 +61,13 @@ lost the connection may hang.
 Right click on `putty.exe` and select *Create shortcut*. Right click on the shortcut file and choose *Properties*. Add this to the end of the **Target** field:
 
 ```
--ssh -i yourprivatekeyfile.ppk [SSH user]@[your specify cloud domain] -L 3307:3.212.178.43:3306 -N
+-ssh -i yourprivatekeyfile.ppk [SSH user]@[your specify cloud domain] -L 3307:172.31.96.36:3306 -N
 ```
 
 For example, the **Target** field will look something like this:
 
 ```
-"C:\Users\d123w969\My Documents\SpecifySSHTunnel\putty.exe" -ssh -i privatekey.ppk demo@demo.specifycloud.org -L 3307:3.212.178.43:3306 -N
+"C:\Users\d123w969\My Documents\SpecifySSHTunnel\putty.exe" -ssh -i privatekey.ppk demo@demo.specifycloud.org -L 3307:172.31.96.36:3306 -N
 ```
 
 Click *OK* to apply the changes to the shortcut file. If you'd like, you can now move this shortcut to a more convenient place such as your desktop or your start menu.
