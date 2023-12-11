@@ -32,7 +32,7 @@ your institution which will only be accessible from accounts for which
 we received public keys.
 
 **NOTE: The following information is for databases hosted in the US.**
-**For EU databases replace `10.132.219.186` with `172.31.16.73`. For Canadian**
+**For EU databases replace `172.31.96.36` with `172.31.16.73`. For Canadian**
 **database use `172.31.35.249`**
 
 
