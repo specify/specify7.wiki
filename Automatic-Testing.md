@@ -33,6 +33,9 @@ Key Characteristics of our Snapshot Tests:
   * Valuable for maintaining a consistent UI design.
 
 To sum up, our front-end testing process comprises two main types of tests: unit tests and snapshots. Unit tests focus on the correctness of our front-end code, assessing individual functions and components. Meanwhile, snapshot tests concentrate on the visual integrity of our UI, ensuring its consistency.
+Our backend unit test in Django creates mock test data in order to test the functionality of our code.
+
+---
 
 It's important to understand that our testing procedures are designed to be completely separate from the database used in our application. Our tests primarily focus on the front-end components and functionality, as mentioned.
 
