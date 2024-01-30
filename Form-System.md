@@ -799,17 +799,19 @@ Attributes:
 
     Whether Query Combo Box allows to open a resource in a read-only mode.
 
-  - `newBtn` ('true' | 'false', optional, default: 'true')
-
-    Whether Query Combo Box allows to add a new resource or not.
-
-  - `editBtn` ('true' | 'false', optional, default: 'true')
-
-    Whether Query Combo Box allows to edit the present resource.
-
-  - `searchBtn` ('true' | 'false', optional, default: 'true')
-
-    Whether Query Combo Box allows to have a query action button to open the query builder.
+> >  This will be available in the 7.9.4 update. It is not yet released.
+> 
+>   - `newBtn` ('true' | 'false', optional, default: 'true')
+> 
+>     Whether Query Combo Box allows to add a new resource or not.
+> 
+>   - `editBtn` ('true' | 'false', optional, default: 'true')
+> 
+>     Whether Query Combo Box allows to edit the present resource.
+> 
+>   - `searchBtn` ('true' | 'false', optional, default: 'true')
+> 
+>     Whether Query Combo Box allows to have a query action button to open the query builder.
 
   - `name` (string, optional)
 
