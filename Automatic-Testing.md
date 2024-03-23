@@ -1,4 +1,4 @@
-# **Unit Tests**:
+# **Frontend Unit Tests**:
 
 Unit tests are automated assessments specifically created to validate the functionality of individual elements within our front-end application. These tests serve to ensure that our code components, such as functions and modules, perform correctly in isolation. By identifying and rectifying issues at this granular level, we enhance the overall reliability and maintainability of our application.
 
