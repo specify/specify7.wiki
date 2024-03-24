@@ -1,18 +1,22 @@
-# **Frontend Unit Tests**:
-
-Unit tests are automated assessments specifically created to validate the functionality of individual elements within our front-end application. These tests serve to ensure that our code components, such as functions and modules, perform correctly in isolation. By identifying and rectifying issues at this granular level, we enhance the overall reliability and maintainability of our application.
-
-https://github.com/specify/specify7/tree/production/specifyweb/frontend/js_src/lib#tests
-
-Tests can be run with `npm run test`
+Unit tests are automated assessments specifically created to validate the functionality of individual elements within our application. These tests serve to ensure that our code components, such as functions and modules, perform correctly in isolation. By identifying and rectifying issues at this granular level, we enhance the overall reliability and maintainability of our application.
 
 Key Characteristics of our Unit Tests:
 
   * Focus on isolated code units.
   * Swift and efficient.
   * Detect logic and functional errors early in development.
+  * Data integrity is ensured among all components of the software.
 
-Examples: 	
+# **Frontend Unit Tests**:
+
+https://github.com/specify/specify7/tree/production/specifyweb/frontend/js_src/lib#tests
+
+Tests can be run with `npm run test` while in the `/specifyweb/frontend/js_src/` directory. 
+
+The frontend tests utilize the Jest Testing Framework. 
+For additional information, [view their documentation](https://jestjs.io/docs/getting-started).
+
+Examples:
   * Fetch Pick List Items Unit Tests:
 
 This set of unit tests focuses on the fetchPickListItems function, which retrieves items from a pick list. The tests verify that it can correctly retrieve items from different types of pick lists, such as pick lists generated from items, pick lists sourced from entire database tables, and pick lists derived from entire columns within a table.
@@ -38,6 +42,25 @@ Key Characteristics of our Snapshot Tests:
 
 To sum up, our front-end testing process comprises two main types of tests: unit tests and snapshots. Unit tests focus on the correctness of our front-end code, assessing individual functions and components. Meanwhile, snapshot tests concentrate on the visual integrity of our UI, ensuring its consistency.
 Our backend unit tests in Django creates mock test data in order to test the functionality of our code.
+
+# **Backend Unit Tests**:
+
+Tests can be run by executing the `manage.py` using python with the `test` argument in the backend container. 
+
+This can be accomplished using the following command which can be run from the terminal (`specify7-specify7-1` is the name of the backend container in this case):
+
+`docker exec -it specify7-specify7-1 bash -c "ve/bin/python3 manage.py test"`
+
+The backend tests utilize the testing framework within the Django library. 
+If additional information is needed, [view their documentation](https://docs.djangoproject.com/en/3.2/topics/testing/overview/). 
+
+Examples: 
+ * MultipleAgentsException is being properly raised
+
+This unit test ensures that the `MultipleAgentsException` error is raised by the backend when a Client attempts to assign more than one Agent per Division to a Specifyuser when calling the [set_user_agents endpoint](https://github.com/specify/specify7/blob/7d5c4069aa0d2d90fd4c0a32c340a80f48c97602/specifyweb/specify/views.py#L305-L352)
+
+<img width="481" alt="Screenshot 2024-03-23 at 7 47 19 PM" src="https://github.com/specify/specify7/assets/64045831/901ef4f5-77a1-47ef-bff3-f0c0d790023b">
+
 
 ---
 
