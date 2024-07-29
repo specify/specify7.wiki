@@ -170,7 +170,7 @@ typing `docker compose down` in a separate terminal window.
    # Select the database
    USE `specify`;
    # Import the database from the dump. Assuming your dump file is called "dump.sql":
-   SOURCE "./dump.sql";
+   SOURCE /docker-entrypoint-initdb.d/dump.sql;
    # Disconnect from MySQL
    EXIT;
    ```
