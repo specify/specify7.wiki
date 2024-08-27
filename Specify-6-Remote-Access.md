@@ -33,7 +33,7 @@ we received public keys.
 
 **NOTE: The following information is for databases hosted in the US.**
 **For EU databases replace `172.31.96.36` with `172.31.16.73`. For Canadian**
-**database use `172.31.35.249`**
+**database use `172.31.1.233`**
 
 
 #### Linux and Mac
