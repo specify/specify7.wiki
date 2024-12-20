@@ -1,35 +1,85 @@
-![image](https://www.specifysoftware.org/wp-content/uploads/2017/03/seven_2inch-300x89.png)
-
-# Welcome to Specify 7!
-
-The Specify Collections Consortium, a non-profit organization organized under the University of Kansas, is pleased to offer **Specify 7**, a web biological collections data management platform. Biological research museums around the globe use Specify to catalog specimens of plants and animals that document and describe the diversity of life on Earth. Specify 7 code is open source and available from GitHub.
-
-Specify 7 combines the interface design components and data management foundation of our earlier platform, Specify 6, with the efficiency and ease-of-use of web-based data access and cloud computing. The Specify 7 web application uses the same interface layout language as Specify 6, any user interface customization made in one product is mirrored in the other. Also Specify 6 and Specify 7 use the same data model and can work from the same Specify MySQL database, which means they can be run simultaneously with any Specify collection. By providing an easy migration path to the web, Specify 7 helps transition Specify 6 collections to cloud computing. It is also a great starting platform for collections which prefer zero workstation software installation and ubiquitous web browser access.
-
-Specify 7’s server/browser architecture opens the door for computing support of collaborative digitization projects and for remote hosting of institutional or project specimen databases. Without the need for a local area or campus network to connect to the MySQL or MariaDB data server, Specify 7 gives you and your collaborators access to a shared specimen database through any web browser. Without adequate IT support to maintain a secure database server? With the Specify 7 server software supported on generic Linux servers, museums can utilize a server hosting service to provide support for the technical complexities of systems administration, security management, and backing-up. Want to create a joint database with remote collaborators for a collaborative digitizing effort? No problem! Host, hire a hosting service or use our [**Specify Cloud**](https://www.specifysoftware.org/products/cloud/) service for your Specify database, set up accounts and go. We provide the same efficient user interface and printed reports and labels customization, and help desk support for Specify 7 as we do for Specify 6.
-
-## Secure.
-
-Support for Single Sign-On (SSO) integrates Specify 7 with a campus or institutional identity providers. It supports all identity providers (IdPs) that have an OpenID endpoints.
-
-The Security and Accounts tool allows administrators to give access based on roles and policies. Create, edit, and copy roles among collections and databases. Administrators can give users as many or few permissions as desired, from guest accounts to collection managers.
-
-## Accessible.
-
-It is important that web applications work for people with disabilities. Specify 7 is developed with this top of mind, not only meeting international accessibility standards but also providing a better experience for everyone.
-
-Specify 7 is largely compliant with the main WWW accessibility standard – **WCAG 2.1 (AA)**. It supports screen readers and allows each user to customize their color scheme and appearance as well as reduce motion and resize all elements.
-
-This accessible design respects system and web browser preferences for date formats, language, theme, animations.
+<img src="https://canada1.discourse-cdn.com/flex029/uploads/specifysoftware/original/1X/31056a9664786124d3964b0a282b2a8707878ea1.png" alt="Specify Collections Consortium" width="40%" />
 
 
-***
+# [Specify 7](https://www.specifysoftware.org/products/specify-7/)
+
+![Specify 7 Hero Image](https://canada1.discourse-cdn.com/flex029/uploads/specifysoftware/original/2X/2/2606a8786d35bf8601d349b92f8c46a1f1999c00.jpeg)
+
+## **Specify Collections Management Platform**
+
+The [Specify Collections Consortium](https://www.specifysoftware.org) (SCC) is proud to present **Specify 7**, a web-based application for managing biological collections data. Specify supports and enhances data management for biological collections, with a focus on research collections at universities, natural history museums, biorepositories, seed banks, herbaria, and environmental organizations. It offers incredible tools for data management, superb accessibility, and a multitude of collaboration features. It is completely free-to-use and 100% open source, supported by an active community of institutions from around the world. [Click here to learn more about our members](https://www.specifysoftware.org/members/).
+
+Specify manages species and specimen information to computerize biological collections, track museum specimen transactions, link images to specimen records, and publish catalog data online. It supports collaborative digitization projects and remote hosting of specimen databases. Users do not need to install the software, enabling you and your collaborators to access a shared collections database from any modern web browser.
+
+You can select, organize, rename, and resize the data entry forms to match your curatorial preferences, eliminating the need to tab through multiple forms. Specify's "tree" interface for taxonomy, geography, storage location, chronostratigraphy, and lithostratigraphy offer intuitive access to hierarchical data. This allows for easy editing, synonymization, re-parenting, and discovering linked collection objects and preparations.
+
+The platform supports data from specimens, taxonomic and stratigraphic classifications, field notebooks, DNA sequence runs, literature references, and other primary sources. It can manage information related to repository agreements, accessions, conservation treatments, collection object groups, images, and other document attachments.
+
+Specify prioritizes security with support for Single Sign-On (SSO), integrating seamlessly with institutional identity providers that utilize OpenID endpoints. The Security and Accounts tool empowers administrators to manage user access based on defined roles and policies. You can easily create, edit, and replicate roles across collections and databases, granting users tailored permissions that range from guest access to full collection management.
+
+Specify is developed with accessibility at its core, meeting and exceeding international standards. It largely complies with the WCAG 2.1 (AA) guidelines, ensuring compatibility with screen readers. Users can customize their visual experience by adjusting color schemes, reducing motion, and resizing elements. Our design respects user preferences for date formats, language, themes, and animations, creating a more personalized experience for everyone.
+
+To get started, [send us a message to learn more](mailto:membership@specifysoftware.org)! We are happy to meet with you and your team to discuss how we can address your collections data management needs with Specify.
+
+> [!IMPORTANT]  
+> You can learn more about Specify, ask questions, share updates, and get involved with the community on the [Specify Community Forum](https://discourse.specifysoftware.org)!
+
+---
+
+_The Specify Collections Consortium is funded by its member institutions. The Consortium web site is: [https://specifysoftware.org](https://specifysoftware.org)_
+
+```
+Specify 7 Copyright © 2024 Specify Collections Consortium. Specify comes with ABSOLUTELY NO WARRANTY. This is free software licensed under GNU General Public License 2 (GPL2).
+```
+
+---
+
+# Installation
+
+## [Specify Cloud](https://www.specifysoftware.org/products/cloud/) (Recommended)
+
+Our hosting platform, Specify Cloud, enables biological collections to easily share their current Specify database with us. If a collection is new to Specify, we are happy to create a new database [upon request](membership@specifysoftware.org)! We handle all updates, maintenance, backups, resource management, billing, and asset management. Our cloud platform has regions located worldwide, enabling Specify to be hosted near your collection and staff. We will collaborate with your team to ensure compliance with all institutional and legal regulations regarding data storage and accessibility. Your local IT teams can request access to our cloud servers to prepare backups, access assets, and connect to your database directly whenever necessary. This platform also enables our support team to respond to inquries quickly and resolve any issues.
+
+## Self-hosted
+
+If your institution or local government require that your collections data remain on-site or in a region that the Specify Cloud service cannot accommodate, Specify can also be easily self-hosted on-site! This approach means that your IT support will need to be responsible for managing the server hosting Specify and the associated assets, updates, and day-to-day accesss troubleshooting. We encourage SCC members to use our [Dockerized compositions](https://github.com/specify/docker-compositions) of Specify 7.
+
+[**📨 Click here to request access**](mailto:support@specifysoftware.org?subject=Requesting%20Docker%20Repository%20Access&body=My%20GitHub%20username%20is%3A%20%0D%0AMy%20Specify%20Member%20Institution%20is%3A%20%0D%0AAdditional%20Questions%20or%20Notes%3A%20), including your GitHub username, member institution,  collection, and any additional questions or notes you have for us.
+
+## Development
+
+You can follow [these instructions to set up a development environment](https://github.com/specify/specify7/wiki/Docker-Workflow-for-Development) using Docker! If you want to contribute to our code from an external institution, please reach out to a [member of our team](mailto:support@specifysoftware.org) for further guidance. We are always looking for new collaboration opportunities.
+
+# Tech Stack
+
+- **Host:** Ubuntu on Docker
+- **Database Management System:** MariaDB (_MySQL-based_)
+- **Front-end:** TypeScript, React, JavaScript, Tailwind CSS
+- **Back-end:** Django and Python
+
+# Additional Information
+
+## Specify Components
+
+### Specify 7
+
+This is the main Specify 7 application!
+
+### Specify Worker
+
+The Specify WorkBench, record merging utility, and batch attachment uploader use this dedicated worker process to handle any and all upload, validation, and merging processes. This component is included alongside every Specify 7 deployment to ensure these actions can be
+
+Behind-the-scenes, this worker process utilizes [Celery](https://docs.celeryproject.org/en/master/index.html), a job queue management system, with [Redis](https://docs.celeryproject.org/en/master/getting-started/backends-and-brokers/redis.html) serving as the broker.
+
+### Specify Asset Server
+
+You can learn more about the [Web Asset Server here](https://github.com/specify/web-asset-server)! This is included in the Specify 7 container stack.
+
+### Specify Report Runner
+
+You can learn more about the [Specify Report Runner here](https://github.com/specify/report-runner-service)! This is included in the Specify 7 container stack.
 
 
-### Specify 7 Demo
+## Localizing Specify
 
-[**View the Demo**](https://sp7demofish.specifycloud.org/specify/)
-
-**Username:** sp7demofish
-
-**Password:** sp7demofish
+Specify 7 interface is available in several languages out of the box, including English, Ukrainian, Russian, German, and French. We are using [Weblate](https://hosted.weblate.org/projects/specify-7/) continuous localization platform, and if you are interested in amending our existing localization or would like us to add a new language to Specify, please see our [instructions on how you can contribute](https://discourse.specifysoftware.org/t/get-started-with-specify-7-localization/956)!
