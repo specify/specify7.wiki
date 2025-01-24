@@ -3,7 +3,8 @@
 
 # [Specify 7](https://www.specifysoftware.org/products/specify-7/)
 
-![Specify 7 Hero Image](https://canada1.discourse-cdn.com/flex029/uploads/specifysoftware/original/2X/2/2606a8786d35bf8601d349b92f8c46a1f1999c00.jpeg)
+![Specify 7 Hero Image](https://github.com/user-attachments/assets/5cbcd7aa-8d17-4e55-90c1-bc5a60b60236)
+
 
 ## **Specify Collections Management Platform**
 
