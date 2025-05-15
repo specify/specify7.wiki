@@ -22,9 +22,7 @@ Each machine connecting to the server needs an SSH key pair.
 1. Download `putty.exe` & `puttygen.exe` from the PuTTY download site.  
 2. Run `puttygen.exe` → **Generate** → move your mouse to build entropy.  
 3. Click **Save public key** and **Save private key**.  
-4. Click the link below to open your mail client, attach your public key file, and send:
-
-   [[Email SSH Public Key to Specify Support](mailto:support@specifysoftware.org?subject=Key%20for%20SSH%20Portal&body=Hello%20Specify%20Support%2C%0A%0APlease%20find%20attached%20my%20SSH%20public%20key%20for%20the%20Specify%20Cloud%20SSH%20portal.%0A%0AThank%20you%2C%0A%5BYour%20Name%5D)](mailto:support@specifysoftware.org?subject=Key%20for%20SSH%20Portal&body=Hello%20Specify%20Support%2C%0A%0APlease%20find%20attached%20my%20SSH%20public%20key%20for%20the%20Specify%20Cloud%20SSH%20portal.%0A%0AThank%20you%2C%0A%5BYour%20Name%5D)
+4. Click the link below to open your mail client, attach your public key file, and send it in an email to support@specifysoftware.org with the subject line "Key for SSH Portal".
 
 ---
 
