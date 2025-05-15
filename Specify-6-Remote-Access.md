@@ -1,106 +1,99 @@
 # Specify 6 Remote Access Procedure
 
-This document details the process for accessing a Specify Cloud
-database using Specify 6.
+This guide explains how to securely connect your Specify 6 client to a Specify Cloud database via an SSH tunnel.
 
+---
 
-## The SSH tunnel
+## 1. Generate an SSH Key Pair
 
-To protect the MySQL connection between the server and the Specify 6
-client, the connection will be tunnelled through an SSH connection.
+Each machine connecting to the server needs an SSH key pair.
 
-The first step will be to generate an SSH public key from each machine that will be connecting to the server by following the instructions below.
+### Linux & macOS
 
-### SSH public key
+1. Check for an existing key in `~/.ssh/id_rsa.pub`.  
+2. If missing, generate a new key:
+   ```bash
+   ssh-keygen -t rsa -b 4096
+   ```
+3. Your public key is at `~/.ssh/id_rsa.pub`.
 
-Follow these instructions to find or generate the SSH keys.
+### Windows (PuTTY)
 
-#### Linux and Mac
+1. Download `putty.exe` & `puttygen.exe` from the PuTTY download site.  
+2. Run `puttygen.exe` → **Generate** → move your mouse to build entropy.  
+3. Click **Save public key** and **Save private key**.  
+4. Click the link below to open your mail client, attach your public key file, and send:
 
-On Linux and Mac systems the SSH public key can be found in
-`.ssh/id_rsa.pub` in the user's home directory. If this file does not
-exist, it can be created with the `ssh-keygen` command.
+   [[Email SSH Public Key to Specify Support](mailto:support@specifysoftware.org?subject=Key%20for%20SSH%20Portal&body=Hello%20Specify%20Support%2C%0A%0APlease%20find%20attached%20my%20SSH%20public%20key%20for%20the%20Specify%20Cloud%20SSH%20portal.%0A%0AThank%20you%2C%0A%5BYour%20Name%5D)](mailto:support@specifysoftware.org?subject=Key%20for%20SSH%20Portal&body=Hello%20Specify%20Support%2C%0A%0APlease%20find%20attached%20my%20SSH%20public%20key%20for%20the%20Specify%20Cloud%20SSH%20portal.%0A%0AThank%20you%2C%0A%5BYour%20Name%5D)
 
-#### Windows
-On Windows, download `putty.exe` and `puttygen.exe` from the PuTTY [download site](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
-Put these files into a place you can remember, such as `C:\Users\username\My Documents\SpecifySSHTunnel`. Run the `puttygen.exe` file and click *generate*. Follow the on-screen instructions until you have generated a public and private key. Once the keys are generated, click *Save public key*. This is the file that you will need to send to Specify support. Paste that key into an email to support@specifysoftware.org titles Key for SSH Portal.
+---
 
-### Opening the tunnel
+## 2. We Add Your SSH User
 
-After we receive your SSH public key(s), we will add an SSH user for
-your institution which will only be accessible from accounts for which
-we received public keys.
+Once we receive your public key(s), we’ll create a restricted SSH user for your institution—key‐only access, no passwords.
 
-**NOTE: The following information is for databases hosted in the US.**
-**For EU databases replace `172.31.96.36` with `172.31.16.73`. For Canadian**
-**database use `172.31.1.233`**
+---
 
+## 3. Open the SSH Tunnel
 
-#### Linux and Mac
+Choose your region from the table below:
 
-On Linux and Mac, the tunnel is opened with the following command:
+| Region        | Hosting Provider | SSH Host                       | MySQL Host                                                                      |
+|:--------------|:-----------------|:-------------------------------|:--------------------------------------------------------------------------------|
+| Brazil        | AWS              | [br-specify7-1.specifycloud.org](http://br-specify7-1.specifycloud.org/) | [specifycloud-br-db-1.clmkkcguo8ik.sa](http://specifycloud-br-db-1.clmkkcguo8ik.sa/)-[east-1.rds.amazonaws.com](http://east-1.rds.amazonaws.com/)                  |
+| Canada        | AWS              | [ca-specify7-1.specifycloud.org](http://ca-specify7-1.specifycloud.org/) | [specify-clouds-ca-db-1.coenjfqk3hry.ca](http://specify-clouds-ca-db-1.coenjfqk3hry.ca/)-[central-1.rds.amazonaws.com](http://central-1.rds.amazonaws.com/)             |
+| Europe        | AWS              | [eu-specify7-1.specifycloud.org](http://eu-specify7-1.specifycloud.org/) | [specify-cloud-eu-db-1.cl0zinojztud.eu](http://specify-cloud-eu-db-1.cl0zinojztud.eu/)-[west-3.rds.amazonaws.com](http://west-3.rds.amazonaws.com/)                 |
+| Israel        | AWS              | [il-specify7-1.specifycloud.org](http://il-specify7-1.specifycloud.org/) | [specifycloud-il-db-2.c2fi1i2irwuc.il](http://specifycloud-il-db-2.c2fi1i2irwuc.il/)-[central-1.rds.amazonaws.com](http://central-1.rds.amazonaws.com/)               |
+| North America | AWS              | [na-specify7-1.specifycloud.org](http://na-specify7-1.specifycloud.org/) | [specify-cloud-na-db-1.cqvncffkwz9t.us](http://specify-cloud-na-db-1.cqvncffkwz9t.us/)-[east-1.rds.amazonaws.com](http://east-1.rds.amazonaws.com/) (aka 172.31.96.36) |
+| Switzerland   | Exoscale         | [swiss-specify7-1.specifycloud.org](http://swiss-specify7-1.specifycloud.org/) | mariadb                                                                       |
 
-```
-ssh -N -L3307:172.31.96.36:3306 [SSH user]@[your specify cloud domain]
-```
+> **Note**: For EU or Canada, choose that row instead of North America.
 
-For example,
+### 3.1 Linux & macOS
 
-```
-ssh -N -L3307:172.31.96.36:3306 demo@demo.specifycloud.org
-```
-
-If the public key was setup correctly you will not be prompted for a
-password, and an SSH connection will be started. The tunnel will
-remain open until `Ctrl-C` is pressed. The tunnel may be left open
-between Specify 6 sessions, although if network connectivity is
-lost the connection may hang.
-
-#### Windows
-
-Right click on `putty.exe` and select *Create shortcut*. Right click on the shortcut file and choose *Properties*. Add this to the end of the **Target** field:
-
-```
--ssh -i yourprivatekeyfile.ppk [SSH user]@[your specify cloud domain] -L 3307:172.31.96.36:3306 -N
+```bash
+ssh -N -L 3307:<MySQL Host>:3306 <SSH user>@<SSH Host>
 ```
 
-For example, the **Target** field will look something like this:
+Example (North America):
 
+```bash
+ssh -N -L 3307:specify-cloud-na-db-1.cqvncffkwz9t.us-east-1.rds.amazonaws.com:3306 demo@na-specify7-1.specifycloud.org
 ```
-"C:\Users\d123w969\My Documents\SpecifySSHTunnel\putty.exe" -ssh -i privatekey.ppk demo@demo.specifycloud.org -L 3307:172.31.96.36:3306 -N
-```
 
-Click *OK* to apply the changes to the shortcut file. If you'd like, you can now move this shortcut to a more convenient place such as your desktop or your start menu.
+-  `-N`: no remote command  
+-  `-L`: local port forwarding  
+-  Tunnel stays open until you press **Ctrl+C**.
 
-Double click on the shortcut to start the tunnel. If the public and private keys were setup correctly, you will not be prompted for a password, and an SSH connection will be started. The tunnel will
-remain open until the PuTTY window is closed. The tunnel may be left open
-between Specify 6 sessions, although if network connectivity is
-lost the connection may hang.
+### 3.2 Windows (PuTTY Shortcut)
 
-## Starting Specify 6
+1. Create a shortcut to `putty.exe`.  
+2. Right-click → **Properties** → append to **Target**:
+   ```
+   -ssh -i C:\path\to\your_private_key.ppk <SSH user>@<SSH Host> -L 3307:<MySQL Host>:3306 -N
+   ```
+3. Apply → double-click the shortcut to open the tunnel.  
+4. Close the PuTTY window to terminate the tunnel.
 
-### Obtaining a master key
+---
 
-To login with Specify 6 each user will need an encrypted master
-key. In Specify 7 click on your user name and select *Generate Master Key* in the User Tools dialog. You will be prompted for your
-user password before the key is generated. This key will be valid
-until the user or master password is changed.
+## 4. Configure Specify 6
 
-### Logging in with Specify 6
+### 4.1 Obtain an Encrypted Master Key
 
-In the Specify 6 login dialog select *More Information* and fill out
-the fields as follows:
+1. In Specify 7, click your user name → **Generate Master Key**.  
+2. Enter your password.  
+3. Copy the generated key.
 
-* **Username** - same as Specify 7
-* **Password** - same as Specify 7
-* **Database** - provided by Specify support in email
-* **Server** - 127.0.0.1
-* **Port** - 3307
+### 4.2 Login via Specify 6
 
-Next click the *Configure Master Key* button and select *Encryption
-key stored in local preferences* (the default). Copy the key generated
-by Specify 7 into the field *Encrypted Username / Password* using the
-clipboard button next to the field. Select *OK* and Specify should be
-able to login.
-
-
+1. In the Specify 6 login dialog, click **More Information**.  
+2. Enter:
+   - **Username**: (same as Specify 7)  
+   - **Password**: (same as Specify 7)  
+   - **Database**: as provided by support  
+   - **Server**: `127.0.0.1`  
+   - **Port**: `3307`  
+3. Click **Configure Master Key** → _Encryption key stored in local preferences_.  
+4. Paste your master key into **Encrypted Username / Password** (use the clipboard button).  
+5. Click **OK** and log in.
