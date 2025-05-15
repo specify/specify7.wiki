@@ -42,7 +42,7 @@ Choose your region from the table below:
 | Canada        | AWS              | [ca-specify7-1.specifycloud.org](http://ca-specify7-1.specifycloud.org/) | [specify-clouds-ca-db-1.coenjfqk3hry.ca](http://specify-clouds-ca-db-1.coenjfqk3hry.ca/)-[central-1.rds.amazonaws.com](http://central-1.rds.amazonaws.com/)             |
 | Europe        | AWS              | [eu-specify7-1.specifycloud.org](http://eu-specify7-1.specifycloud.org/) | [specify-cloud-eu-db-1.cl0zinojztud.eu](http://specify-cloud-eu-db-1.cl0zinojztud.eu/)-[west-3.rds.amazonaws.com](http://west-3.rds.amazonaws.com/)                 |
 | Israel        | AWS              | [il-specify7-1.specifycloud.org](http://il-specify7-1.specifycloud.org/) | [specifycloud-il-db-2.c2fi1i2irwuc.il](http://specifycloud-il-db-2.c2fi1i2irwuc.il/)-[central-1.rds.amazonaws.com](http://central-1.rds.amazonaws.com/)               |
-| North America | AWS              | [na-specify7-1.specifycloud.org](http://na-specify7-1.specifycloud.org/) | [specify-cloud-na-db-1.cqvncffkwz9t.us](http://specify-cloud-na-db-1.cqvncffkwz9t.us/)-[east-1.rds.amazonaws.com](http://east-1.rds.amazonaws.com/) (aka 172.31.96.36) |
+| North America | AWS              | [na-specify7-1.specifycloud.org](http://na-specify7-1.specifycloud.org/) | [specify-cloud-na-db-1.cqvncffkwz9t.us](http://specify-cloud-na-db-1.cqvncffkwz9t.us/)-[east-1.rds.amazonaws.com](http://east-1.rds.amazonaws.com/) |
 | Switzerland   | Exoscale         | [swiss-specify7-1.specifycloud.org](http://swiss-specify7-1.specifycloud.org/) | mariadb                                                                       |
 
 > **Note**: For EU or Canada, choose that row instead of North America.
