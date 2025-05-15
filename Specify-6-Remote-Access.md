@@ -36,16 +36,14 @@ Once we receive your public key(s), we’ll create a restricted SSH user for you
 
 Choose your region from the table below:
 
-| Region        | Hosting Provider | SSH Host                       | MySQL Host                                                                      |
-|:--------------|:-----------------|:-------------------------------|:--------------------------------------------------------------------------------|
-| Brazil        | AWS              | [br-specify7-1.specifycloud.org](http://br-specify7-1.specifycloud.org/) | [specifycloud-br-db-1.clmkkcguo8ik.sa](http://specifycloud-br-db-1.clmkkcguo8ik.sa/)-[east-1.rds.amazonaws.com](http://east-1.rds.amazonaws.com/)                  |
-| Canada        | AWS              | [ca-specify7-1.specifycloud.org](http://ca-specify7-1.specifycloud.org/) | [specify-clouds-ca-db-1.coenjfqk3hry.ca](http://specify-clouds-ca-db-1.coenjfqk3hry.ca/)-[central-1.rds.amazonaws.com](http://central-1.rds.amazonaws.com/)             |
-| Europe        | AWS              | [eu-specify7-1.specifycloud.org](http://eu-specify7-1.specifycloud.org/) | [specify-cloud-eu-db-1.cl0zinojztud.eu](http://specify-cloud-eu-db-1.cl0zinojztud.eu/)-[west-3.rds.amazonaws.com](http://west-3.rds.amazonaws.com/)                 |
-| Israel        | AWS              | [il-specify7-1.specifycloud.org](http://il-specify7-1.specifycloud.org/) | [specifycloud-il-db-2.c2fi1i2irwuc.il](http://specifycloud-il-db-2.c2fi1i2irwuc.il/)-[central-1.rds.amazonaws.com](http://central-1.rds.amazonaws.com/)               |
-| North America | AWS              | [na-specify7-1.specifycloud.org](http://na-specify7-1.specifycloud.org/) | [specify-cloud-na-db-1.cqvncffkwz9t.us](http://specify-cloud-na-db-1.cqvncffkwz9t.us/)-[east-1.rds.amazonaws.com](http://east-1.rds.amazonaws.com/) |
-| Switzerland   | Exoscale         | [swiss-specify7-1.specifycloud.org](http://swiss-specify7-1.specifycloud.org/) | mariadb                                                                       |
-
-> **Note**: For EU or Canada, choose that row instead of North America.
+| Region        | Hosting Provider | SSH Host                         | MySQL Host                                                                                  |
+|:--------------|:-----------------|:---------------------------------|:--------------------------------------------------------------------------------------------|
+| Brazil        | AWS              | `br-specify7-1.specifycloud.org`   | `specifycloud-br-db-1.clmkkcguo8ik.sa-east-1.rds.amazonaws.com`                              |
+| Canada        | AWS              | `ca-specify7-1.specifycloud.org`   | `specify-clouds-ca-db-1.coenjfqk3hry.ca-central-1.rds.amazonaws.com`                         |
+| Europe        | AWS              | `eu-specify7-1.specifycloud.org`   | `specify-cloud-eu-db-1.cl0zinojztud.eu-west-3.rds.amazonaws.com`                             |
+| Israel        | AWS              | `il-specify7-1.specifycloud.org`   | `specifycloud-il-db-2.c2fi1i2irwuc.il-central-1.rds.amazonaws.com`                           |
+| North America | AWS              | `na-specify7-1.specifycloud.org`   | `specify-cloud-na-db-1.cqvncffkwz9t.us-east-1.rds.amazonaws.com`                             |
+| Switzerland   | Exoscale         | `swiss-specify7-1.specifycloud.org` | `mariadb`                                                                                     |
 
 ### 3.1 Linux & macOS
 
@@ -67,7 +65,7 @@ ssh -N -L 3307:specify-cloud-na-db-1.cqvncffkwz9t.us-east-1.rds.amazonaws.com:33
 
 1. Create a shortcut to `putty.exe`.  
 2. Right-click → **Properties** → append to **Target**:
-   ```
+   ```ac
    -ssh -i C:\path\to\your_private_key.ppk <SSH user>@<SSH Host> -L 3307:<MySQL Host>:3306 -N
    ```
 3. Apply → double-click the shortcut to open the tunnel.  
