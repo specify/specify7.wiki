@@ -43,7 +43,7 @@ Choose your region from the table below:
 | Europe        | AWS              | `eu-specify7-1.specifycloud.org`   | `specify-cloud-eu-db-1.cl0zinojztud.eu-west-3.rds.amazonaws.com`                             |
 | Israel        | AWS              | `il-specify7-1.specifycloud.org`   | `specifycloud-il-db-2.c2fi1i2irwuc.il-central-1.rds.amazonaws.com`                           |
 | North America | AWS              | `na-specify7-1.specifycloud.org`   | `specify-cloud-na-db-1.cqvncffkwz9t.us-east-1.rds.amazonaws.com`                             |
-| Switzerland   | Exoscale         | `swiss-specify7-1.specifycloud.org` | `mariadb`                                                                                     |
+| Switzerland   | Exoscale         | `swiss-specify7-1.specifycloud.org` | `localhost`                                                                                     |
 
 ### 3.1 Linux & macOS
 
