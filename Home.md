@@ -30,7 +30,7 @@ To get started, [send us a message to learn more](mailto:membership@specifysoftw
 _The Specify Collections Consortium is funded by its member institutions. The Consortium web site is: [https://specifysoftware.org](https://specifysoftware.org)_
 
 ```
-Specify 7 Copyright © 2024 Specify Collections Consortium. Specify comes with ABSOLUTELY NO WARRANTY. This is free software licensed under GNU General Public License 2 (GPL2).
+Specify 7 Copyright © 2025 Specify Collections Consortium. Specify comes with ABSOLUTELY NO WARRANTY. This is free software licensed under GNU General Public License 2 (GPL2).
 ```
 
 ---
