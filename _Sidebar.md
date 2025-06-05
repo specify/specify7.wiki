@@ -12,7 +12,6 @@
     * [Customizing the splash screen](./Customizing-the-splash-screen)
     * [Fedora Install](./Fedora-Install)
     * [Multiple Databases](./Multiple-Databases)
-    * [Postgres Migration](./Postgres-Migration)
     * [SAML2 Authentication](./SAML2-Authentication)
   * For IT Staff/Developers
     * [Docker Workflow for Development](./Docker-Workflow-for-Development)
