@@ -3,7 +3,7 @@
     * [Form System](./Form-System)
     * [Specify 6 Remote Access](./Specify-6-Remote-Access)
     * [WorkBench](./WorkBench)
-  * For Techinal support staff
+  * For Technical Support Staff
     * [Darwin Core Archive Publishing](./Darwin-Core-Archive-Publishing)
     * [API Documentation Demo](./API-Documentation-Demo)
     * [Uploading Attachments](./Uploading-Attachments)
@@ -13,11 +13,11 @@
     * [Multiple Databases](./Multiple-Databases)
     * [Postgres Migration](./Postgres-Migration)
     * [SAML2 Authentication](./SAML2-Authentication)
-  * For Developers
+  * For IT Staff/Developers
     * [Docker Workflow for Development](./Docker-Workflow-for-Development)
     * [Issue Workflow](./Issue-Workflow)
     * [URL Routing](./URL-Routing)
-    * [Architecture](./Architecture)
+    * [Architecture](https://discourse.specifysoftware.org/t/specify-7-architecture-overview/2590/1)
     * [Django Rationale](./Django-Rationale)
     * [Front End Architecture](./Front-End-Architecture)
     * [Path Enumeration Is Node Numbering](./Path-Enumeration-Is-Node-Numbering)
