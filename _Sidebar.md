@@ -6,7 +6,7 @@
     * [WorkBench](./WorkBench)
   * For Technical Support Staff
     * [Darwin Core Archive Publishing](./Darwin-Core-Archive-Publishing)
-    * [API Documentation Demo](./API-Documentation-Demo)
+    * [API Documentation Demo](https://discourse.specifysoftware.org/t/how-to-use-the-specify-api-as-a-generic-webservice/181)
     * [Uploading Attachments](./Uploading-Attachments)
     * [Adding Custom Tile Servers](https://discourse.specifysoftware.org/t/adding-custom-tile-servers-geomap/2593)
     * [Customizing the splash screen](./Customizing-the-splash-screen)
