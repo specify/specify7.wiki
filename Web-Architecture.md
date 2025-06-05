@@ -8,7 +8,7 @@ The Specify 7 platform separates front-end (FE) and back-end (BE) concerns, allo
 
 The BE is implemented in **Python** using the **Django** framework, providing robust RESTful APIs for data access, business logic, and authentication. Django’s ORM is used for standard database operations, while **SQLAlchemy** is leveraged for advanced querying needs. Asynchronous background jobs (for WorkBench uploads, record merging, and other background operations) are handled by **Celery** workers, enabling efficient processing of resource-intensive or scheduled tasks.
 
-All core components—including Nginx, Django, Celery, and the **MariaDB** database—are deployed as individual Docker containers for ease of deployment, orchestration, and scaling. Data exchange between FE and BE is performed using JSON over RESTful APIs, ensuring interoperability and extensibility.
+We recommend that all core components—including Nginx, Django, Celery, and the **MariaDB** database—are deployed as individual Docker containers for ease of deployment, orchestration, and scaling. Data exchange between FE and BE is performed using JSON over RESTful APIs, ensuring interoperability and extensibility.
 
 This architecture supports a wide range of deployment scenarios, from institutional servers to scalable cloud environments, and is the foundation for Specify’s continued innovation in biological and geological collections management.
 
