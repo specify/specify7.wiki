@@ -8,7 +8,7 @@
     * [Darwin Core Archive Publishing](./Darwin-Core-Archive-Publishing)
     * [API Documentation Demo](./API-Documentation-Demo)
     * [Uploading Attachments](./Uploading-Attachments)
-    * [Adding Custom Tile Servers](./Adding-Custom-Tile-Servers)
+    * [Adding Custom Tile Servers](https://discourse.specifysoftware.org/t/adding-custom-tile-servers-geomap/2593)
     * [Customizing the splash screen](./Customizing-the-splash-screen)
     * [Fedora Install](./Fedora-Install)
     * [Multiple Databases](./Multiple-Databases)
