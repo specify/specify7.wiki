@@ -2,7 +2,7 @@
   * For Collection Managers
     * [User Documentation](https://discourse.specifysoftware.org/docs)
     * [Form System](https://discourse.specifysoftware.org/t/editing-forms-in-specify/1557)
-    * [Specify 6 Remote Access](./Specify-6-Remote-Access)
+    * [Specify 6 Remote Access](https://discourse.specifysoftware.org/t/specify-6-remote-access-procedure/654)
     * [WorkBench](./WorkBench)
   * For Technical Support Staff
     * [Darwin Core Archive Publishing](./Darwin-Core-Archive-Publishing)
