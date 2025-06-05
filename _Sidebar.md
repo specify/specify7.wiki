@@ -1,6 +1,7 @@
   * [Home page](./Home)
   * For Collection Managers
-    * [Form System](./Form-System)
+    * [User Documentation](https://discourse.specifysoftware.org/docs)
+    * [Form System](https://discourse.specifysoftware.org/t/editing-forms-in-specify/1557)
     * [Specify 6 Remote Access](./Specify-6-Remote-Access)
     * [WorkBench](./WorkBench)
   * For Technical Support Staff
