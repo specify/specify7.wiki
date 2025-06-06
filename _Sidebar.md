@@ -7,7 +7,7 @@
   * For Technical Support Staff
     * [Darwin Core Archive Publishing](./Darwin-Core-Archive-Publishing)
     * [API Documentation Demo](https://discourse.specifysoftware.org/t/how-to-use-the-specify-api-as-a-generic-webservice/181)
-    * [Uploading Attachments](./Uploading-Attachments)
+    * [Uploading Attachments via the API](https://discourse.specifysoftware.org/t/uploading-attachments-via-api/2605)
     * [Adding Custom Tile Servers](https://discourse.specifysoftware.org/t/adding-custom-tile-servers-geomap/2593)
     * [SAML2 Authentication](./SAML2-Authentication)
   * For IT Staff/Developers
