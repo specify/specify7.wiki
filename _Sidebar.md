@@ -9,7 +9,6 @@
     * [API Documentation Demo](https://discourse.specifysoftware.org/t/how-to-use-the-specify-api-as-a-generic-webservice/181)
     * [Uploading Attachments](./Uploading-Attachments)
     * [Adding Custom Tile Servers](https://discourse.specifysoftware.org/t/adding-custom-tile-servers-geomap/2593)
-    * [Customizing the splash screen](./Customizing-the-splash-screen)
     * [SAML2 Authentication](./SAML2-Authentication)
   * For IT Staff/Developers
     * [Docker Workflow for Development](./Docker-Workflow-for-Development)
