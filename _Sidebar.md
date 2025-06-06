@@ -3,7 +3,7 @@
     * [User Documentation](https://discourse.specifysoftware.org/docs)
     * [Form System](https://discourse.specifysoftware.org/t/editing-forms-in-specify/1557)
     * [Specify 6 Remote Access](https://discourse.specifysoftware.org/t/specify-6-remote-access-procedure/654)
-    * [WorkBench](./WorkBench)
+    * [WorkBench](https://discourse.specifysoftware.org/t/the-specify-7-workbench/540)
   * For Developers
     * [Docker Workflow for Development](./Docker-Workflow-for-Development)
     * [Issue Workflow](./Issue-Workflow)
