@@ -4,13 +4,7 @@
     * [Form System](https://discourse.specifysoftware.org/t/editing-forms-in-specify/1557)
     * [Specify 6 Remote Access](https://discourse.specifysoftware.org/t/specify-6-remote-access-procedure/654)
     * [WorkBench](./WorkBench)
-  * For Technical Support Staff
-    * [Darwin Core Archive Publishing](https://discourse.specifysoftware.org/t/darwin-core-archive-publishing/2609)
-    * [API Documentation Demo](https://discourse.specifysoftware.org/t/how-to-use-the-specify-api-as-a-generic-webservice/181)
-    * [Uploading Attachments via the API](https://discourse.specifysoftware.org/t/uploading-attachments-via-api/2605)
-    * [Adding Custom Tile Servers](https://discourse.specifysoftware.org/t/adding-custom-tile-servers-geomap/2593)
-    * [SAML2 Authentication](./SAML2-Authentication)
-  * For IT Staff/Developers
+  * For Developers
     * [Docker Workflow for Development](./Docker-Workflow-for-Development)
     * [Issue Workflow](./Issue-Workflow)
     * [URL Routing](./URL-Routing)
@@ -21,3 +15,4 @@
     * [Tree Considerations](./Tree-Considerations)
     * [Server Logging](./Server-Logging)
     * [Automatic Testing](./Automatic-Testing)
+    * [SAML2 Authentication](./SAML2-Authentication)
