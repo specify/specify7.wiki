@@ -147,8 +147,8 @@ typing `docker compose down` in a separate terminal window.
 2. SSH into the MariaDB container. You can do so by pressing the `>_` button next to the container name in Docker Dashboard, or by executing the following command in the terminal:
 
    ```sh
-   # Assumming your container is named "specify7-mariadb-1":
-   docker exec -it specify7-mariadb-1 env TERM=xterm-256color /bin/sh
+   # Assumming your container is named "mariadb":
+   docker exec -it mariadb env TERM=xterm-256color /bin/sh
    ```
 
 3. Run the following commands in order:
@@ -183,7 +183,7 @@ typing `docker compose down` in a separate terminal window.
 4. Run database migrations. This step is needed only once for a database before it is used with Specify 7 for the first time or after a Specify 7 update.
  
    ```sh
-   docker exec -it specify7-specify7-1 ve/bin/python manage.py migrate
+   docker exec -it specify7 ve/bin/python manage.py migrate
    ```
 
 After this, refresh the "Specify 7" window in your browser and log in again if prompted.
