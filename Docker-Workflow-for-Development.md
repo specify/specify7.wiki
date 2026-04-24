@@ -2,7 +2,7 @@
 
 > **NOTE: Development Docker composition is not suitable for Production use.**
 > 
-> This is a [Development Docker composition](https://github.com/specify/specify7/blob/production/docker-compose.yml) of Specify 7
+> This is a [Development Docker composition](https://github.com/specify/specify7/blob/main/docker-compose.yml) of Specify 7
 >
 > It has nice features like hot reloading and debugging support
 >
