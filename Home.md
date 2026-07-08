@@ -1,10 +1,4 @@
-<img src="https://canada1.discourse-cdn.com/flex029/uploads/specifysoftware/original/1X/31056a9664786124d3964b0a282b2a8707878ea1.png" alt="Specify Collections Consortium" width="40%" />
-
-
-# [Specify 7](https://www.specifysoftware.org/products/specify-7/)
-
-![Specify 7 Hero Image](https://github.com/user-attachments/assets/5cbcd7aa-8d17-4e55-90c1-bc5a60b60236)
-
+<img src="https://specifysoftware.org/brand/sp-logo-horz.svg" width="300" alt="Specify Collections Consortium">
 
 ## **Specify Collections Management Platform**
 
@@ -27,60 +21,99 @@ To get started, [send us a message to learn more](mailto:membership@specifysoftw
 
 ---
 
-_The Specify Collections Consortium is funded by its member institutions. The Consortium web site is: [https://specifysoftware.org](https://specifysoftware.org)_
+## Table of Contents
 
-```
-Specify 7 Copyright © 2025 Specify Collections Consortium. Specify comes with ABSOLUTELY NO WARRANTY. This is free software licensed under GNU General Public License 2 (GPL2).
-```
+- [Installation](#installation)
+  - [Specify Cloud (Recommended)](#specify-cloud-recommended)
+  - [Self-hosted (Docker)](#self-hosted-docker)
+  - [Development Setup](#development-setup)
+- [Tech Stack](#tech-stack)
+- [Additional Information](#additional-information)
+  - [Specify Components](#specify-components)
+    - [Specify 7](#specify-7)
+    - [Specify Worker](#specify-worker)
+    - [Specify Asset Server](#specify-asset-server)
+    - [Specify Report Runner](#specify-report-runner)
+  - [Localizing Specify](#localizing-specify)
 
 ---
 
 # Installation
 
-## [Specify Cloud](https://www.specifysoftware.org/products/cloud/) (Recommended)
+We encourage all users to read our documentation on the Community Forum
+regarding installing and deploying Specify –
+[**Specify 7 Installation Instructions**](https://discourse.specifysoftware.org/t/specify-7-installation-instructions/755).
 
-Our hosting platform, Specify Cloud, enables biological collections to easily share their current Specify database with us. If a collection is new to Specify, we are happy to create a new database [upon request](membership@specifysoftware.org)! We handle all updates, maintenance, backups, resource management, billing, and asset management. Our cloud platform has regions located worldwide, enabling Specify to be hosted near your collection and staff. We will collaborate with your team to ensure compliance with all institutional and legal regulations regarding data storage and accessibility. Your local IT teams can request access to our cloud servers to prepare backups, access assets, and connect to your database directly whenever necessary. This platform also enables our support team to respond to inquries quickly and resolve any issues.
+If you are an existing Specify 6 user who is looking to evaluate Specify 7, you can
+contact [support@specifysoftware.org](mailto:support@specifysoftware.org)
+along with a copy of your database and we can configure a temporary deployment
+for evaluation purposes.
 
-## Self-hosted
+## Specify Cloud (Recommended)
 
-If your institution or local government require that your collections data remain on-site or in a region that the Specify Cloud service cannot accommodate, Specify can also be easily self-hosted on-site! This approach means that your IT support will need to be responsible for managing the server hosting Specify and the associated assets, updates, and day-to-day accesss troubleshooting. We encourage SCC members to use our [Dockerized compositions](https://github.com/specify/docker-compositions) of Specify 7.
+Our hosting platform, Specify Cloud, enables biological collections to easily share their current Specify database with us. If a collection is new to Specify, we are happy to create a new database [upon request](mailto:membership@specifysoftware.org)! We handle all updates, maintenance, backups, resource management, billing, and asset management. Our cloud platform has regions located worldwide, enabling Specify to be hosted near your collection and staff. We will collaborate with your team to ensure compliance with all institutional and legal regulations regarding data storage and accessibility. Your local IT teams can request access to our cloud servers to prepare backups, access assets, and connect to your database directly whenever necessary. This platform also enables our support team to respond to inquiries quickly and resolve any issues.
 
-[**📨 Click here to request access**](mailto:support@specifysoftware.org?subject=Requesting%20Docker%20Repository%20Access&body=My%20GitHub%20username%20is%3A%20%0D%0AMy%20Specify%20Member%20Institution%20is%3A%20%0D%0AAdditional%20Questions%20or%20Notes%3A%20), including your GitHub username, member institution,  collection, and any additional questions or notes you have for us.
+## Self-hosted (Docker)
 
-## Development
+For institutions that require their collections data to remain on-site or in a region not served by Specify Cloud, Specify 7 is designed to be deployed using [Docker](https://www.docker.com/). The project provides a [Dockerfile](./Dockerfile) based on Ubuntu and [docker-compositions](https://github.com/specify/docker-compositions) that bundle Specify 7 with its supporting services (MariaDB, Redis, Asset Server, Report Runner). This is the only supported production self-hosted deployment method.
 
-You can follow [these instructions to set up a development environment](https://github.com/specify/specify7/wiki/Docker-Workflow-for-Development) using Docker! If you want to contribute to our code from an external institution, please reach out to a [member of our team](mailto:support@specifysoftware.org) for further guidance. We are always looking for new collaboration opportunities.
+We encourage SCC members to use our [Dockerized compositions](https://github.com/specify/docker-compositions) of Specify 7. You can choose your desired version, make the necessary adjustments and then run a single command to get everything working. It is very simple and can be easily updated when new versions are released. Documentation for deploying Specify using Docker is available within the repository.
+
+[**📨 Click here to request access**](mailto:support@specifysoftware.org?subject=Requesting%20Docker%20Repository%20Access&body=My%20GitHub%20username%20is%3A%20%0D%0AMy%20Specify%20Member%20Institution%20is%3A%20%0D%0AAdditional%20Questions%20or%20Notes%3A%20), including your GitHub username, member institution, collection, and any additional questions or notes you have for us.
+
+## Development Setup
+
+For contributing to Specify 7, the recommended approach is a [Docker-based development workflow](https://discourse.specifysoftware.org/t/guide-to-contributing-code-to-specify/3511). The included [Dockerfile](./Dockerfile) provides a multi-stage build with a dedicated `run-development` stage that includes testing dependencies and tools like mypy. If you are interested in contributing to Specify, please read our [guide to contributing code to Specify](run-development) for instructions!
+
+If you want to contribute to our code from an external institution, please reach out to a [member of our team](mailto:support@specifysoftware.org) for further guidance. We are always looking for new collaboration opportunities.
+
+---
 
 # Tech Stack
 
 - **Host:** Ubuntu on Docker
-- **Database Management System:** MariaDB (_MySQL-based_)
+- **Database Management System:** MariaDB
 - **Front-end:** TypeScript, React, JavaScript, Tailwind CSS
 - **Back-end:** Django and Python
 
-# Additional Information
+You can learn more about the architecture here: https://discourse.specifysoftware.org/t/specify-7-architecture-overview/
 
-## Specify Components
+---
 
-### Specify 7
+# Specify Components
 
-This is the main Specify 7 application!
+A full Specify 7 deployment consists of several services working together. The Docker compositions bundle all of these into a single, cohesive container stack.
 
-### Specify Worker
+## Specify 7
 
-The Specify WorkBench, record merging utility, and batch attachment uploader use this dedicated worker process to handle any and all upload, validation, and merging processes. This component is included alongside every Specify 7 deployment to ensure these actions can be
+The main web application — a Django-powered backend serving a React and TypeScript frontend. This is the browser-based interface that users interact with to manage their collections data. It handles authentication (including SSO via OpenID Connect), business logic, schema management, and all CRUD operations against the MariaDB database. The application is served via Gunicorn in production and includes a built-in development server for local testing.
 
-Behind-the-scenes, this worker process utilizes [Celery](https://docs.celeryproject.org/en/master/index.html), a job queue management system, with [Redis](https://docs.celeryproject.org/en/master/getting-started/backends-and-brokers/redis.html) serving as the broker.
+## Specify Worker
 
-### Specify Asset Server
+A background job processor that handles long-running or resource-intensive operations asynchronously, keeping the main web application responsive. It is responsible for:
 
-You can learn more about the [Web Asset Server here](https://github.com/specify/web-asset-server)! This is included in the Specify 7 container stack.
+- **WorkBench uploads** — processing and validating large datasets uploaded through the Specify WorkBench tool
+- **Record merging** — executing complex record merge operations across related tables
+- **Batch attachment uploads** — handling bulk image and document attachment processing
 
-### Specify Report Runner
+The worker process is built on [Celery](https://docs.celeryproject.org/en/master/index.html), a distributed task queue, with [Redis](https://docs.celeryproject.org/en/master/getting-started/backends-and-brokers/redis.html) serving as the message broker. It is included alongside every Specify 7 deployment.
 
-You can learn more about the [Specify Report Runner here](https://github.com/specify/report-runner-service)! This is included in the Specify 7 container stack.
+## Specify Asset Server
 
+The [Web Asset Server](https://discourse.specifysoftware.org/t/specify-web-asset-server-attachment-server/715) manages the storage and retrieval of binary file attachments such as specimen images, scanned documents, field notes, and other media files linked to collection records. It stores assets independently from the main application database, enabling efficient serving of large files without impacting database performance. The Asset Server supports configurable storage backends and collection-based organization of assets.
+
+* Learn about [Attachments in Specify](https://discourse.specifysoftware.org/t/attachments-in-specify/190)
+* See how [Specify works with the Web Asset Server](https://discourse.specifysoftware.org/t/how-does-specify-7-work-with-the-web-asset-server/2817)
+* Read the [technical docs for the Web Asset Server](https://discourse.specifysoftware.org/t/web-asset-server/657)
+
+## Specify Report Runner
+
+The [Report Runner Service](https://github.com/specify/report-runner-service) generates formatted, printable reports from Specify data. It processes report templates against collection records to produce PDFs of invoices and labels. This service handles the rendering pipeline independently so that complex report generation does not block the main application. If you are interested in adding additional fonts for use in reports and labels, see [these instructions here](https://discourse.specifysoftware.org/t/specify-report-runner-fonts/1659).
 
 ## Localizing Specify
 
-Specify 7 interface is available in several languages out of the box, including English, Ukrainian, Russian, German, and French. We are using [Weblate](https://hosted.weblate.org/projects/specify-7/) continuous localization platform, and if you are interested in amending our existing localization or would like us to add a new language to Specify, please see our [instructions on how you can contribute](https://discourse.specifysoftware.org/t/get-started-with-specify-7-localization/956)!
+Specify 7 interface is available in several languages out of the box, including English, Ukrainian, Russian, German, and French. We are using [Weblate](https://hosted.weblate.org/projects/specify-7/) continuous localization platform, and if you are interested in amending our existing localization or would like us to add a new language to Specify, please see our [instructions on how you can contribute](https://discourse.specifysoftware.org/t/get-started-with-specify-7-localization/956).
+
+---
+
+_The Specify Collections Consortium is funded by its member institutions. Find out more at [https://specifysoftware.org](https://specifysoftware.org)_
