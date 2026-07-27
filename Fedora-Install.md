@@ -1,1 +1,0 @@
-Refer to https://discourse.specifysoftware.org/t/self-hosting-specify-7/2591
