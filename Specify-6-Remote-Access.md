@@ -1,1 +1,0 @@
-Refer to [Specify 6 Remote Access Procedure](https://discourse.specifysoftware.org/t/specify-6-remote-access-procedure/654)
