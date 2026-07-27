@@ -1,1 +1,0 @@
-Refer to https://discourse.specifysoftware.org/t/adding-custom-tile-servers-geomap/2593
