@@ -1,1 +1,0 @@
-Refer to https://discourse.specifysoftware.org/t/guide-to-contributing-code-to-specify/3511
