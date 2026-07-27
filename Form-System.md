@@ -1,1 +1,0 @@
-Refer to [Editing Forms in Specify 7](https://discourse.specifysoftware.org/t/editing-forms-in-specify-7/1557)
