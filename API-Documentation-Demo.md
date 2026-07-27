@@ -1,1 +1,0 @@
-Refer to https://discourse.specifysoftware.org/t/how-to-use-the-specify-api-as-a-generic-webservice/181
