@@ -1,1 +1,0 @@
-Refer to https://discourse.specifysoftware.org/t/darwin-core-archive-publishing/2609
